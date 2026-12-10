@@ -181,7 +181,7 @@ body.offline .netpill{color:var(--err)}
 .view.on{display:block}
 @keyframes vIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rv.rin{opacity:1;transform:none}
 /* ticker */
 .ticker{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin-bottom:16px}
 .ticker-track{display:flex;gap:36px;width:max-content;padding:9px 0;animation:tk 32s linear infinite;font:600 11.5px var(--fm);color:var(--mut);letter-spacing:.04em}
@@ -369,9 +369,6 @@ img,svg,canvas{max-width:100%}
   .hero-top{flex-direction:column;gap:12px}
   .hero-top>div:last-child{flex-direction:row!important;align-items:center!important;flex-wrap:wrap;gap:8px!important}
   .big-flx{font-size:clamp(26px,9vw,38px);overflow-wrap:anywhere}
-  #hActivation .row{flex-wrap:wrap}
-  #hActivation .row>div{flex:1 1 calc(100% - 60px);min-width:0}
-  #hActivation .btn{width:100%}
   #hMineCard .row{gap:14px!important}
   #hMineCard .row>div:last-child{min-width:0}
 }
@@ -380,6 +377,196 @@ img,svg,canvas{max-width:100%}
   .iconbtn,.avatar-btn{width:38px;height:38px}
 }
 @media(max-width:339px){.hero-split{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ CARTE SOLDE TOTAL (PORTEFEUILLE) ============ */
+.wtop{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
+.vc-wrap{width:100%;max-width:480px;margin:0 auto;perspective:1000px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.vcard{
+  --rx:0deg;--ry:0deg;--gx:28%;--gy:-6%;--go:.55;
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;
+  aspect-ratio:1.586/1;border-radius:26px;padding:clamp(16px,5.4cqw,26px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  color:#F3FFE6;text-shadow:0 1px 2px rgba(0,40,20,.28);
+  background:
+    radial-gradient(120% 95% at 100% 0%,rgba(222,255,130,.62),transparent 55%),
+    radial-gradient(90% 85% at 0% 100%,rgba(0,58,36,.92),transparent 62%),
+    linear-gradient(148deg,#86F02F 0%,#26BE5C 36%,#0C7242 70%,#053A27 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(0,0,0,.28) inset,
+    0 34px 60px -26px rgba(40,220,100,.55),0 16px 30px -16px rgba(0,0,0,.75);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;will-change:transform;
+  -webkit-user-select:none;user-select:none;
+}
+.vcard.live{transition:transform .09s linear,box-shadow .3s}
+/* anneau vitré 1px */
+.vcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:4;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.08) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* balayage lumineux périodique */
+.vcard::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:38%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg) translateX(0);
+  animation:vcSweep 7s 1.2s ease-in-out infinite}
+@keyframes vcSweep{0%,62%{transform:skewX(-18deg) translateX(0)}100%{transform:skewX(-18deg) translateX(520%)}}
+.vc-arcs{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vc-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* reflet spéculaire qui suit le doigt / la souris */
+.vc-glare{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--go);transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.95),rgba(255,255,255,0) 55%)}
+.vcard.live .vc-glare{opacity:.95}
+.vc-top,.vc-mid,.vc-bot{position:relative;z-index:5}
+.vc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vc-chip{width:clamp(36px,12cqw,48px);aspect-ratio:1.3/1;border-radius:22%;flex:none;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#F6EFC9 0%,#CDC28A 38%,#EFE6B4 56%,#A99F67 100%);
+  box-shadow:inset 0 0 0 1px rgba(60,50,10,.35),0 2px 4px rgba(0,30,15,.35)}
+.vc-chip::before{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 31%,rgba(70,58,12,.42) 32% 34%,transparent 35% 65%,rgba(70,58,12,.42) 66% 68%,transparent 69%),
+    linear-gradient(0deg,transparent 47%,rgba(70,58,12,.42) 48% 52%,transparent 53%)}
+.vc-chip::after{content:"";position:absolute;left:34%;right:34%;top:28%;bottom:28%;border:1px solid rgba(70,58,12,.42);border-radius:30%}
+.vc-tools{display:flex;align-items:center;gap:8px}
+.vc-nfc{width:clamp(20px,6.4cqw,26px);height:clamp(20px,6.4cqw,26px);fill:none;stroke:rgba(255,255,255,.88);stroke-width:1.9;stroke-linecap:round;transform:rotate(0deg);filter:drop-shadow(0 1px 1px rgba(0,40,20,.3))}
+.vc-eye{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#F3FFE6;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);transition:.2s}
+.vc-eye:hover{background:rgba(255,255,255,.26)} .vc-eye:active{transform:scale(.92)}
+.vc-eye .ic{width:18px;height:18px}
+.vc-eye[aria-pressed="true"]{background:rgba(255,255,255,.34)}
+.vc-eye:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vc-mid{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vc-lbl{font-size:clamp(10px,3cqw,11.5px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,255,230,.78)}
+.vc-amt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.05;
+  font-size:clamp(22px,7.6vw,36px);font-size:clamp(22px,10.5cqw,44px)}
+.vc-amt>span{transition:filter .35s,opacity .35s;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.vc-amt em{font-style:normal;font-size:.42em;letter-spacing:.1em;font-weight:700;color:#DFFF9C}
+.vc-fca{font:500 clamp(11px,3.3cqw,13px) var(--fm);color:rgba(243,255,230,.8);transition:filter .35s,opacity .35s}
+.vcard.masked .vc-amt>span,.vcard.masked .vc-fca{filter:blur(11px);opacity:.75;-webkit-user-select:none;user-select:none}
+.vc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.vc-name{font:600 clamp(11px,3.4cqw,13px) var(--fb);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,255,230,.9);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-brand{font-family:var(--fd);font-weight:800;font-size:clamp(13px,4.2cqw,17px);letter-spacing:.2em;margin-right:-.2em;flex:none;color:#fff;text-shadow:0 1px 3px rgba(0,50,25,.4)}
+/* sous la carte : disponible / en attente */
+.vstats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0;width:100%;max-width:480px;margin:0 auto}
+.vstats .bcard{min-width:0;padding:14px}
+.vstats .bcard b{font-size:clamp(12px,3.9vw,19px);overflow-wrap:anywhere}
+@media(min-width:820px){
+  .wtop{grid-template-columns:minmax(0,470px) minmax(0,1fr);align-items:stretch;gap:20px}
+  .vc-wrap{margin:0;max-width:none}
+  .vstats{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;max-width:none;margin:0}
+  .vstats .bcard{display:flex;flex-direction:column;justify-content:center}
+  .vstats .bcard b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.vcard::after{animation:none;display:none}.vcard{transform:none!important}}
+
+/* ============ NAVBAR MOBILE : boutons flottants Activité + Niveaux ============ */
+:root{--tb-h:66px}
+.fabs{position:fixed;z-index:68;right:max(10px,env(safe-area-inset-right));
+  bottom:calc(14px + env(safe-area-inset-bottom) + var(--tb-h) + 12px);
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.fab{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;color:var(--txt);
+  background:var(--nav-bg);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  border:1px solid var(--line2);box-shadow:0 14px 36px -10px rgba(0,0,0,.6);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s,border-color .25s;
+  animation:fabIn .5s cubic-bezier(.2,.9,.3,1.25) both;touch-action:manipulation}
+.fab .ic{color:var(--acc-t)}
+.fab:active{transform:scale(.92)}
+.fab-round{width:54px;height:54px;border-radius:50%;animation-delay:.05s}
+.fab-round .ic{width:24px;height:24px}
+.fab-pill{height:42px;padding:0 17px 0 14px;border-radius:999px;gap:8px;font:700 12.5px/1 var(--fb);letter-spacing:.01em;white-space:nowrap}
+.fab-pill .ic{width:19px;height:19px}
+.fab.active{background:var(--acc);color:var(--acc-ink);border-color:transparent;box-shadow:0 12px 30px -8px var(--acc-glow)}
+.fab.active .ic{color:var(--acc-ink)}
+@keyframes fabIn{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+@media(min-width:600px) and (max-width:1023px){.fabs{right:calc((100% - min(560px,100% - 28px))/2)}}
+@media(max-width:1023px){.toasts{bottom:calc(14px + env(safe-area-inset-bottom) + var(--tb-h) + 12px + 106px)}}
+@media(min-width:1024px){.fabs{display:none}}
+
+/* ============ BOUTON RETRAIT (PORTEFEUILLE) ============ */
+.wside{display:flex;flex-direction:column;gap:12px;width:100%;max-width:480px;margin:0 auto;min-width:0}
+.wside .vstats{max-width:none;margin:0;width:100%}
+.wd-cta{width:100%;min-height:54px;padding:15px 20px;border-radius:17px;font-size:15.5px;letter-spacing:.01em;gap:10px;position:relative;
+  box-shadow:0 14px 34px -10px var(--acc-glow),0 1px 0 rgba(255,255,255,.4) inset}
+.wd-cta .ic{width:20px;height:20px}
+.wd-cta .wd-chev{width:18px;height:18px;opacity:.7;transition:transform .25s}
+.wd-cta:hover .wd-chev{transform:translateX(3px)}
+@media(min-width:820px){
+  .wside{max-width:none;margin:0}
+  .wside .vstats{flex:1}
+}
+
+/* ============ CARTE ACTIVATION (ACCUEIL) ============ */
+.act-card{
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;border-radius:26px;
+  padding:clamp(16px,5cqw,26px);color:#F3FFE6;text-shadow:0 1px 2px rgba(0,40,20,.25);
+  background:
+    radial-gradient(110% 90% at 100% 0%,rgba(214,255,120,.55),transparent 55%),
+    radial-gradient(90% 90% at 0% 100%,rgba(0,52,32,.95),transparent 62%),
+    linear-gradient(150deg,#7DEB2C 0%,#22B85A 38%,#0B6B3F 74%,#04321F 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(0,0,0,.28) inset,
+    0 30px 56px -26px rgba(40,220,100,.55),0 16px 30px -18px rgba(0,0,0,.75);
+  animation:acGlow 4.2s ease-in-out infinite}
+@keyframes acGlow{50%{box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(0,0,0,.28) inset,0 34px 70px -22px rgba(70,255,130,.7),0 16px 30px -18px rgba(0,0,0,.75)}}
+.act-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:4;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.08) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.act-card::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:36%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.26),transparent);transform:skewX(-18deg);
+  animation:vcSweep 6.5s 2s ease-in-out infinite}
+.ac-rings{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ac-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ac-body{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ac-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ac-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font:700 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 12px;border-radius:999px;color:#F3FFE6;background:rgba(0,40,20,.28);border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:none}
+.ac-badge .dot{color:#DFFF9C;box-shadow:0 0 10px #DFFF9C}
+.ac-main{display:flex;gap:14px;align-items:flex-start}
+.ac-lock{flex:none;align-self:flex-start;width:clamp(44px,13cqw,56px);aspect-ratio:1;border-radius:30%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 24px -8px rgba(0,40,20,.6),0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ac-lock .ic{width:50%;height:50%;stroke-width:2}
+.ac-txt{min-width:0}
+.ac-title{font-family:var(--fd);font-weight:800;letter-spacing:-.01em;line-height:1.15;font-size:clamp(17px,5.6vw,22px);font-size:clamp(17px,5.8cqw,24px)}
+.ac-sub{margin-top:6px;font-size:clamp(12.5px,3.6cqw,14px);line-height:1.5;color:rgba(243,255,230,.86)}
+.ac-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ac-list li{display:flex;align-items:center;gap:10px;font-size:clamp(12.5px,3.5cqw,14px);font-weight:600;color:#F3FFE6}
+.ac-ck{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0B6B3F;text-shadow:none;box-shadow:0 2px 6px rgba(0,40,20,.35)}
+.ac-ck .ic{width:13px;height:13px;stroke-width:3}
+/* panneau prix + bouton */
+.ac-cta{display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(14px,4cqw,18px);border-radius:20px;
+  background:linear-gradient(160deg,rgba(0,40,22,.42),rgba(0,40,22,.22));border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.ac-price{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ac-plbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,255,230,.75)}
+.ac-price b{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:clamp(24px,8vw,32px);font-size:clamp(24px,8.4cqw,34px);color:#fff;overflow-wrap:anywhere}
+.ac-price small{font-size:12px;font-weight:600;color:#DFFF9C}
+.ac-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:8px 8px 8px 22px;border-radius:999px;
+  font:700 15.5px/1.1 var(--fb);color:#04301C;text-shadow:none;background:linear-gradient(180deg,#FFFFFF,#E7FFD0);
+  box-shadow:0 14px 28px -10px rgba(0,30,15,.7),0 1px 0 #fff inset,0 -2px 0 rgba(70,140,40,.18) inset;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.ac-btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px -10px rgba(0,30,15,.75),0 1px 0 #fff inset}
+.ac-btn:active{transform:scale(.97)}
+.ac-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ac-arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#C9FF5E;
+  background:linear-gradient(160deg,#0E7A47,#04321F);box-shadow:0 4px 10px -2px rgba(0,40,20,.55);transition:transform .25s}
+.ac-btn:hover .ac-arrow{transform:translateX(3px)}
+.ac-arrow .ic{width:18px;height:18px;stroke-width:2.4}
+.ac-secure{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;font-weight:600;color:rgba(243,255,230,.85)}
+.ac-secure>.ic{width:16px;height:16px;flex:none}
+.ac-provs{display:inline-flex;flex-wrap:wrap;gap:6px}
+.ac-provs i{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+  background:rgba(0,40,20,.28);border:1px solid rgba(255,255,255,.2);text-shadow:none}
+.ac-provs i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+@media(min-width:820px){
+  .ac-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 28px;align-items:center}
+  .ac-secure{grid-column:1/-1}
+}
+@media(max-width:339px){.ac-main{gap:11px}.ac-lock{width:40px}.ac-btn{font-size:14.5px;padding-left:18px}.ac-title{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.act-card{animation:none}.act-card::after{display:none}}
 </style>
 </head>
 <body>
@@ -407,6 +594,7 @@ img,svg,canvas{max-width:100%}
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 10 18 19.5 7"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3.2 3.9M6.6 7.6C3.9 9.4 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9.5V14M12 16.8v.2"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
@@ -580,16 +768,41 @@ img,svg,canvas{max-width:100%}
             </div>
           </div>
 
-          <div class="card pad rv hidden" id="hActivation">
-            <div class="row" style="align-items:flex-start">
-              <span class="lbub warn"><svg class="ic"><use href="#i-lock"/></svg></span>
-              <div style="flex:1">
-                <b>Compte à activer</b>
-                <p class="sub">Frais d'activation : <b class="num" id="actFeeTxt">5 000 F CFA</b> — déblocage du minage et des retraits.</p>
+          <section class="act-card rv hidden" id="hActivation" aria-label="Activation du compte">
+            <svg class="ac-rings" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+              <g fill="none" stroke="#fff" stroke-width="1.2"><circle cx="360" cy="30" r="80" opacity=".15"/><circle cx="360" cy="30" r="125" opacity=".11"/><circle cx="360" cy="30" r="170" opacity=".08"/><circle cx="360" cy="30" r="215" opacity=".05"/></g>
+            </svg>
+            <i class="ac-grain" aria-hidden="true"></i>
+            <div class="ac-body">
+              <div class="ac-left">
+                <span class="ac-badge"><span class="dot pulse"></span>Dernière étape</span>
+                <div class="ac-main">
+                  <span class="ac-lock" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+                  <div class="ac-txt">
+                    <h3 class="ac-title">Activez votre compte FLUX</h3>
+                    <p class="ac-sub">Un seul paiement pour débloquer le minage et vos retraits Mobile Money.</p>
+                  </div>
+                </div>
+                <ul class="ac-list">
+                  <li><span class="ac-ck"><svg class="ic"><use href="#i-check"/></svg></span>Minage FLX débloqué</li>
+                  <li><span class="ac-ck"><svg class="ic"><use href="#i-check"/></svg></span>Retraits vers votre Mobile Money</li>
+                  <li><span class="ac-ck"><svg class="ic"><use href="#i-check"/></svg></span>Activation immédiate après paiement</li>
+                </ul>
               </div>
-              <button class="btn btn-acc sm" id="actBtn">Activer</button>
+              <div class="ac-cta">
+                <div class="ac-price">
+                  <span class="ac-plbl">Frais d'activation</span>
+                  <b id="actFeeTxt">5 000 F CFA</b>
+                  <small>Paiement unique</small>
+                </div>
+                <button class="ac-btn" id="actBtn" type="button"><span>Activer maintenant</span><i class="ac-arrow"><svg class="ic"><use href="#i-chev"/></svg></i></button>
+              </div>
+              <div class="ac-secure">
+                <svg class="ic"><use href="#i-shield"/></svg><span>Paiement par Mobile Money</span>
+                <span class="ac-provs"><i style="--c:#FF7900">Orange</i><i style="--c:#FFCC00">MTN</i><i style="--c:#1E8CE0">Moov</i><i style="--c:#1DC4FF">Wave</i></span>
+              </div>
             </div>
-          </div>
+          </section>
 
           <div class="card pad rv" id="hMineCard">
             <div class="card-h"><span class="h2">⛏ Minage</span><span class="chip" id="mmState">Arrêté</span></div>
@@ -655,10 +868,42 @@ img,svg,canvas{max-width:100%}
 
       <!-- ===== PORTEFEUILLE ===== -->
       <section class="view" id="view-wallet">
-        <div class="bgrid rv">
-          <div class="card bcard hl"><span class="lbl">Solde total</span><b id="wTotal">0 FLX</b></div>
-          <div class="card bcard"><span class="lbl">Disponible</span><b id="wAvail">0 FLX</b></div>
-          <div class="card bcard"><span class="lbl">En attente</span><b id="wPend">0 FLX</b></div>
+        <div class="wtop rv">
+          <div class="vc-wrap" id="vcWrap">
+            <article class="vcard" id="vcCard" aria-label="Solde total du portefeuille">
+              <svg class="vc-arcs" viewBox="0 0 400 252" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                <g fill="none" stroke="#fff" stroke-width="1.2">
+                  <circle cx="352" cy="40" r="70" opacity=".16"/><circle cx="352" cy="40" r="110" opacity=".12"/>
+                  <circle cx="352" cy="40" r="150" opacity=".09"/><circle cx="352" cy="40" r="190" opacity=".06"/>
+                </g>
+              </svg>
+              <i class="vc-grain" aria-hidden="true"></i>
+              <i class="vc-glare" aria-hidden="true"></i>
+              <div class="vc-top">
+                <span class="vc-chip" aria-hidden="true"></span>
+                <div class="vc-tools">
+                  <svg class="vc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5a6.5 6.5 0 0 1 0 9M10.5 5a10 10 0 0 1 0 14M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+                  <button class="vc-eye" id="vcEye" type="button" aria-pressed="false" aria-label="Masquer le solde"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                </div>
+              </div>
+              <div class="vc-mid">
+                <span class="vc-lbl">Solde total</span>
+                <div class="vc-amt"><span id="wTotal">0</span><em>FLX</em></div>
+                <span class="vc-fca" id="wTotalFca">≈ 0 F CFA</span>
+              </div>
+              <div class="vc-bot">
+                <span class="vc-name" id="vcName">—</span>
+                <span class="vc-brand">FLUX</span>
+              </div>
+            </article>
+          </div>
+          <div class="wside">
+            <button class="btn btn-acc wd-cta" type="button" data-view="withdraw"><svg class="ic"><use href="#i-up"/></svg><span>Retrait</span><svg class="ic wd-chev"><use href="#i-chev"/></svg></button>
+            <div class="bgrid vstats">
+              <div class="card bcard"><span class="lbl">Disponible</span><b id="wAvail">0 FLX</b></div>
+              <div class="card bcard"><span class="lbl">En attente</span><b id="wPend" style="color:var(--warn)">0 FLX</b></div>
+            </div>
+          </div>
         </div>
         <div class="card pad rv">
           <div class="card-h"><span class="h2">Mouvements</span>
@@ -836,9 +1081,14 @@ img,svg,canvas{max-width:100%}
     <button class="tab" data-view="home"><svg class="ic"><use href="#i-home"/></svg><span>Accueil</span></button>
     <button class="tab" data-view="mining"><svg class="ic"><use href="#i-mine"/></svg><span>Minage</span></button>
     <button class="tab" data-view="wallet"><svg class="ic"><use href="#i-wallet"/></svg><span>Portefeuille</span></button>
-    <button class="tab" data-view="activity"><svg class="ic"><use href="#i-act"/></svg><span>Activité</span></button>
+    <button class="tab" data-view="referral"><svg class="ic"><use href="#i-gift"/></svg><span>Parrainage</span></button>
     <button class="tab" data-view="profile"><svg class="ic"><use href="#i-user"/></svg><span>Profil</span></button>
   </nav>
+  <!-- Boutons flottants mobile : Niveaux FLUX (pilule) + Activité (rond) -->
+  <div class="fabs" id="fabs">
+    <button class="fab fab-pill" data-view="levels" aria-label="Niveaux FLUX"><svg class="ic"><use href="#i-trophy"/></svg><span>Niveaux FLUX</span></button>
+    <button class="fab fab-round" data-view="activity" aria-label="Activité"><svg class="ic"><use href="#i-act"/></svg></button>
+  </div>
 </div>
 
 <!-- Modal & toasts -->
@@ -947,13 +1197,14 @@ addEventListener('online',()=>{netState();toast('Connexion rétablie ✅','ok')}
 addEventListener('offline',()=>{netState();toast('Hors ligne — les opérations financières sont suspendues.','err',5000)});
 
 /* ---------- Router ---------- */
-const PARENT={withdraw:'wallet',levels:'profile',referral:'profile',notifications:'profile',settings:'profile'};
+const PARENT={withdraw:'wallet',notifications:'profile',settings:'profile'};
 let curView='home';
 function go(v){curView=v;
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));
  $('#pageTitle').textContent=t(v);
  $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===(PARENT[v]||v)));
  $$('.sbi').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ $$('.fab').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  ({home:renderHome,mining:renderMining,wallet:renderWallet,withdraw:renderWithdraw,activity:renderActivity,levels:renderLevels,referral:renderReferral,notifications:renderNotifs,profile:renderProfile,settings:renderSettings})[v]?.();
  scrollTo({top:0,behavior:'instant'});reveal();
 }
@@ -964,9 +1215,14 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-view]');if
  const inst=e.target.closest('[data-install]');if(inst){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else openModal('<h3 class="h2" style="margin-bottom:10px">Installer FLUX</h3><p class="sub" style="line-height:1.7">Touchez le bouton Partager de Safari, puis « Sur l\u2019écran d\u2019accueil ».</p><button class="btn btn-ghost btn-block" style="margin-top:16px" onclick="closeModal()">Fermer</button>')}
 });
 
+/* ---- Hauteur réelle de la tabbar -> position des boutons flottants ---- */
+(function(){const tb=document.querySelector('.tabbar');if(!tb)return;
+ const set=()=>{const h=tb.offsetHeight;if(h)document.documentElement.style.setProperty('--tb-h',h+'px')};
+ set();addEventListener('resize',set);addEventListener('orientationchange',set);
+ if(window.ResizeObserver)new ResizeObserver(set).observe(tb);})();
 /* ---------- Reveal ---------- */
-let io;function reveal(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
- $$('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}
+let io;function reveal(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rin');io.unobserve(x.target)}}),{threshold:.08});
+ $$('.rv').forEach(el=>{el.classList.remove('rin');io.observe(el)})}
 
 /* ================= AUTH ================= */
 function showAuth(id){$$('.auth-sw').forEach(f=>f.classList.add('hidden'));const f=$('#'+id);f.classList.remove('hidden');
@@ -1162,7 +1418,7 @@ function txRow(tx){const m=TX_META[tx.type]||['Opération',''];const pos=tx.amou
  <span class="lmain"><b>${m[0]}</b><span class="num">${tx.id} · ${fmtD(tx.ts)}</span></span>
  <span class="lamt"><b class="${pos?'plus':'minus'}">${amt}</b><span class="chip ${tx.status==='complété'?'acc':tx.status==='échoué'?'err':'warn'}">${ST_LBL[tx.status]||tx.status}</span></span></div>`;}
 function renderWallet(){const tot=S.balances.avail+S.balances.pending;
- $('#wTotal').textContent=fmtFLX(tot);$('#wAvail').textContent=fmtFLX(S.balances.avail);$('#wPend').textContent=fmtFLX(S.balances.pending);
+ countUp($('#wTotal'),tot,v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2}));$('#wTotalFca').textContent='≈ '+fmtF(tot*FLX_FCA)+' CFA';$('#vcName').textContent=(S.profile&&S.profile.name)||'—';$('#wAvail').textContent=fmtFLX(S.balances.avail);$('#wPend').textContent=fmtFLX(S.balances.pending);
  const now=Date.now();let list=S.txs.filter(tx=>{
   if(wType!=='all'&&tx.type!==wType)return false;
   if(wPeriod==='today')return new Date(tx.ts).toDateString()===new Date().toDateString();
@@ -1170,6 +1426,25 @@ function renderWallet(){const tot=S.balances.avail+S.balances.pending;
  $('#wList').innerHTML=list.map(txRow).join('')||`<div class="empty"><svg class="ic"><use href="#i-wallet"/></svg>Aucune opération sur cette période.</div>`;}
 $('#wPeriod').addEventListener('change',e=>{wPeriod=e.target.value;renderWallet()});
 $('#wTypes').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;$$('#wTypes .fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');wType=b.dataset.t;renderWallet()});
+/* ---- Carte solde total : effet 3D iPhone + masquage ---- */
+(function(){
+ const wrap=$('#vcWrap'),card=$('#vcCard'),eye=$('#vcEye');if(!wrap||!card)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const setMask=m=>{card.classList.toggle('masked',m);eye.setAttribute('aria-pressed',m);eye.setAttribute('aria-label',m?'Afficher le solde':'Masquer le solde');
+  eye.innerHTML='<svg class="ic" aria-hidden="true"><use href="#'+(m?'i-eye-off':'i-eye')+'"/></svg>'};
+ let hid=false;try{hid=localStorage.getItem('flux.hideBal')==='1'}catch(e){}
+ setMask(hid);
+ eye.addEventListener('click',()=>{hid=!hid;setMask(hid);try{localStorage.setItem('flux.hideBal',hid?'1':'0')}catch(e){}});
+ if(reduce)return;
+ const move=e=>{const r=card.getBoundingClientRect();if(!r.width)return;
+  const x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+  card.classList.add('live');
+  card.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');card.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
+  card.style.setProperty('--gx',(x*100).toFixed(1)+'%');card.style.setProperty('--gy',(y*100).toFixed(1)+'%')};
+ const rest=()=>{card.classList.remove('live');['--rx','--ry'].forEach(k=>card.style.setProperty(k,'0deg'));card.style.setProperty('--gx','28%');card.style.setProperty('--gy','-6%')};
+ wrap.addEventListener('pointermove',move);wrap.addEventListener('pointerdown',move);
+ ['pointerleave','pointerup','pointercancel'].forEach(t=>wrap.addEventListener(t,rest));
+})();
 document.addEventListener('click',e=>{const r=e.target.closest('[data-txid]');if(!r)return;
  const tx=S.txs.find(x=>x.id===r.dataset.txid);if(!tx)return;
  openModal(`<h3 class="h2" style="margin-bottom:14px">Détail de l'opération</h3>
