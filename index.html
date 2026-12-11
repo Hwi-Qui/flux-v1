@@ -587,6 +587,23 @@ img,svg,canvas{max-width:100%}
 }
 @media(max-width:339px){.ac-lock{width:40px;height:40px;margin-right:11px}.ac-btn{font-size:14.5px;padding-left:18px}.ac-title{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.act-card::after{-webkit-animation:none;animation:none;display:none}}
+
+/* ============ MOUVEMENTS (PORTEFEUILLE) : alignement propre ============ */
+#wTypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;margin-bottom:16px}
+#wTypes .fchip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 6px;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+@media(max-width:299px){#wTypes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){#wTypes{display:flex;flex-wrap:wrap}#wTypes .fchip{min-height:36px;padding:0 18px;font-size:12.5px}}
+@media(min-width:600px){#view-wallet #wDeposit,#view-wallet #wPeriod{height:40px;min-height:40px;box-sizing:border-box}#view-wallet #wDeposit{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:599px){
+  #view-wallet .card-h{flex-direction:column;align-items:stretch}
+  #view-wallet .card-h .h2{margin-bottom:12px}
+  #view-wallet .card-h .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-gap:8px;gap:8px;width:100%;max-width:none}
+  #view-wallet #wDeposit,#view-wallet #wPeriod{width:100%!important;max-width:none;height:44px;min-height:44px;margin:0;box-sizing:border-box;border-radius:13px;font-size:15px}
+  #view-wallet #wDeposit{display:flex;align-items:center;justify-content:center;padding:0 10px}
+  #view-wallet #wDeposit .ic{margin-right:6px;flex:none}
+  #view-wallet #wPeriod{padding:0 32px 0 12px!important}
+}
 </style>
 </head>
 <body>
@@ -843,17 +860,11 @@ img,svg,canvas{max-width:100%}
             <div class="card-h"><span class="h2">Dernières opérations</span><button class="alink" data-view="activity">Tout voir</button></div>
             <div id="hTxs"></div>
           </div>
-
-          <div class="card pad rv">
-            <div class="card-h"><span class="h2">🔔 Notifications</span><button class="alink" data-view="notifications">Centre</button></div>
-            <div id="hNotifs"></div>
-          </div>
         </div>
       </section>
 
       <!-- ===== MINAGE ===== -->
       <section class="view" id="view-mining">
-        <div class="disc"><svg class="ic" style="margin-top:1px"><use href="#i-alert"/></svg><span><b>À savoir.</b> Les sessions FLUX n'utilisent pas la puissance de calcul de votre appareil : les gains sont crédités en FLX selon la durée de session et votre niveau.</span></div>
         <div class="mgrid">
           <div class="card mcore rv" id="mCore">
             <div class="ringwrap">
@@ -1408,8 +1419,7 @@ function renderHome(){const tot=S.balances.avail+S.balances.pending;
  $('#actFeeTxt').textContent=fmtF(S.settings.activationFee)+' CFA';
  paintMini();
  $('#hTxs').innerHTML=S.txs.slice(0,5).map(txRow).join('')||`<div class="empty"><svg class="ic"><use href="#i-wallet"/></svg>Aucune opération.<br>Commencez par miner ou activer votre compte.</div>`;
- const un=S.notifs.filter(n=>!n.read).slice(0,2);
- $('#hNotifs').innerHTML=un.map(n=>`<div class="lrow" data-view="notifications"><span class="lbub ${nIcon(n.type)[0]}"><svg class="ic"><use href="#${nIcon(n.type)[1]}"/></svg></span><span class="lmain"><b>${esc(n.title)}</b><span>${esc(n.body)}</span></span></div>`).join('')||'<p class="sub">Aucune notification non lue 🎉</p>';}
+}
 function nIcon(t){return{mining:['','i-mine'],payment:['','i-wallet'],security:['warn','i-shield'],system:['info','i-info']}[t]||['info','i-info']}
 
 function creditReferrer(){const code=S.settings.referredBy;if(!code)return;
