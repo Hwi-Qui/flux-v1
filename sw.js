@@ -1,5 +1,5 @@
-const CACHE = 'flux-v11';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'flux-v15';
+const ASSETS = ['./', './index.html', './logos.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -13,7 +13,9 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return; // jamais intercepter les opérations sensibles
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.pathname.startsWith('/api/') || u.pathname.endsWith('/admin.html') || u.pathname === '/admin') return;
   // Pages : réseau d'abord (toujours la dernière version), cache en secours hors connexion
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {
@@ -22,7 +24,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html')));
     return;
   }
-  if (new URL(req.url).origin !== self.location.origin) return;
+  if (u.origin !== self.location.origin) return;
   // Ressources locales : cache d'abord, rafraîchi en arrière-plan
   e.respondWith(caches.match(req).then(hit => {
     const net = fetch(req).then(res => {

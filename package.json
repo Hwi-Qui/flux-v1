@@ -1,0 +1,16 @@
+{
+  "name": "flux-app",
+  "version": "2.0.0",
+  "description": "FLUX — Plateforme de minage par parrainage, portefeuille, sécurité anti-multi-comptes, FeexPay & Supabase ready.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node scripts/build-public.js",
+    "check": "node --check server.js && node --check api/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "private": true
+}

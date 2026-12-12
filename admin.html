@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLUX Admin — Gestion, Sécurité & FeexPay</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="logos.js"></script>
+<style>
+:root{
+  --bg:#080A09;--bg2:#0C0F0D;--surface:#101511;--surface2:#161C17;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --txt:#F2FFF0;--mut:#9AA89C;--dim:#6C7A6E;
+  --acc:#A6FF00;--acc-dim:rgba(166,255,0,.13);--acc-glow:rgba(166,255,0,.35);--acc-ink:#0C1200;
+  --warn:#FFC24B;--err:#FF6B6B;--info:#5AD8FF;
+  --fd:'Unbounded',system-ui,sans-serif;--fb:'Space Grotesk',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:var(--fb);font-size:14.5px;line-height:1.5;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(640px 420px at 90% -8%,var(--acc-dim),transparent 62%)}
+.hidden{display:none!important}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.num{font-family:var(--fm)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 14px 72px;position:relative;z-index:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.h1{font-family:var(--fd);font-size:clamp(17px,3.4vw,23px);font-weight:800;line-height:1.2}
+.h2{font-family:var(--fd);font-size:15px;font-weight:700}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mut)}
+.sub{font-size:12.5px;color:var(--mut)}
+.in{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--txt);font:500 14px var(--fb);outline:none}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-dim)}
+select.in{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;font:700 13px/1 var(--fb);transition:.2s;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-acc{background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px -8px var(--acc-glow)}
+.btn-ghost{border:1px solid var(--line2)} .btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn-warn{background:rgba(255,194,75,.15);color:var(--warn);border:1px solid rgba(255,194,75,.35)}
+.btn-danger{background:rgba(255,107,107,.14);color:var(--err);border:1px solid rgba(255,107,107,.35)}
+.btn-info{background:rgba(90,216,255,.14);color:var(--info);border:1px solid rgba(90,216,255,.35)}
+.btn.sm{padding:8px 11px;font-size:12px;border-radius:9px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line2);white-space:nowrap}
+.chip.acc{background:var(--acc-dim);color:var(--acc);border-color:transparent}
+.chip.warn{background:rgba(255,194,75,.15);color:var(--warn);border-color:transparent}
+.chip.err{background:rgba(255,107,107,.16);color:var(--err);border-color:transparent}
+.chip.info{background:rgba(90,216,255,.15);color:var(--info);border-color:transparent}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px;margin-bottom:16px}
+.kpi{padding:14px}
+.kpi b{font-family:var(--fd);font-size:clamp(16px,2.4vw,20px);display:block;margin-top:4px}
+.progress{height:7px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:7px}
+.progress i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.tabs-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:14px}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:max-content}
+.tab{padding:9px 13px;border-radius:10px;font:700 12.5px var(--fb);color:var(--mut);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tab.on{background:var(--acc);color:var(--acc-ink)}
+.tab .tcnt{background:rgba(255,255,255,.12);color:inherit;padding:1px 6px;border-radius:99px;font-size:10.5px}
+.tab.on .tcnt{background:rgba(0,0,0,.18)}
+.tab .tcnt.alert{background:var(--err);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.fchip{padding:7px 11px;border-radius:99px;border:1px solid var(--line2);font:600 12px var(--fb);color:var(--mut)}
+.fchip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.split{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.item{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:13px;margin-bottom:10px}
+.item.alert-open{border-color:rgba(255,107,107,.5);background:linear-gradient(135deg,rgba(255,107,107,.08),var(--surface2))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+.field label{font-size:12px;font-weight:600;color:var(--mut)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin-bottom:10px}
+.switch-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);cursor:pointer}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);background:var(--surface2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.subcard-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mini-acc{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:11px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.login-wrap{min-height:92dvh;display:grid;place-items:center}
+.login-box{width:min(420px,100%)}
+.modal-bk{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:120}
+.modal-bk.on{display:grid}
+.modal{width:min(520px,100%);max-height:88dvh;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:20px}
+.toasts{position:fixed;bottom:16px;right:16px;left:16px;pointer-events:none;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.toast{pointer-events:auto;background:var(--surface);border:1px solid var(--line2);padding:11px 14px;border-radius:12px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.55);max-width:420px}
+.amt-col{text-align:right}
+@media(max-width:640px){
+  .wrap{padding:14px 10px 64px}
+  .card{padding:13px;border-radius:16px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .amt-col{text-align:left;width:100%}
+  .topbar-actions{width:100%;justify-content:space-between}
+  .topbar-actions .btn{flex:1}
+  .toasts{align-items:stretch}
+  .toast{max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LOGIN -->
+  <section id="admLogin" class="login-wrap">
+    <form class="card login-box" id="admLoginForm">
+      <div class="brand" style="margin-bottom:16px">
+        <svg viewBox="0 0 512 512" width="40" height="40" style="border-radius:11px;background:#0B0E0C;border:1px solid var(--line2)"><rect x="148" y="100" width="70" height="312" rx="18" fill="#A6FF00"/><rect x="148" y="100" width="216" height="62" rx="18" fill="#A6FF00"/><rect x="148" y="226" width="158" height="56" rx="18" fill="#A6FF00"/><path d="M392 196 308 314h52l-40 102 96-132h-54z" fill="#A6FF00"/></svg>
+        <div><h1 class="h1">FLUX Admin</h1><span class="sub">Gestion, Sécurité & FeexPay</span></div>
+      </div>
+      <div class="field">
+        <label for="admEmail">E-mail administrateur</label>
+        <input class="in" id="admEmail" type="email" autocomplete="username" placeholder="admin@flux.app" required>
+      </div>
+      <div class="field">
+        <label for="admPass">Mot de passe administrateur</label>
+        <input class="in" id="admPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-acc" style="width:100%" type="submit">Accéder au panneau</button>
+      <p class="sub" style="margin-top:12px">Identifiants par défaut : <b class="num">admin@flux.app</b> / <b class="num">FLUX-ADMIN-2026</b> (modifiables dans Paramètres).</p>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="admApp" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 512 512" width="40" height="40" style="border-radius:11px;background:#0B0E0C;border:1px solid var(--line2)"><rect x="148" y="100" width="70" height="312" rx="18" fill="#A6FF00"/><rect x="148" y="100" width="216" height="62" rx="18" fill="#A6FF00"/><rect x="148" y="226" width="158" height="56" rx="18" fill="#A6FF00"/><path d="M392 196 308 314h52l-40 102 96-132h-54z" fill="#A6FF00"/></svg>
+        <div>
+          <h1 class="h1">FLUX · Administration</h1>
+          <span class="sub" id="admSubtitle">Centralisé · 15 FLX = 1 F CFA · FeexPay + Supabase Ready</span>
+        </div>
+      </div>
+      <div class="row topbar-actions">
+        <a href="/" class="btn btn-ghost sm" style="text-decoration:none">App client</a>
+        <button class="btn btn-ghost sm" id="admRefresh">Actualiser</button>
+        <button class="btn btn-danger sm" id="admLogout">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="kpis" id="admKpis"></div>
+
+    <div class="tabs-wrap">
+      <div class="tabs" id="admTabs">
+        <button class="tab on" data-tab="wd">Retraits <span class="tcnt" id="cntWd">0</span></button>
+        <button class="tab" data-tab="pay">Paiements <span class="tcnt" id="cntPay">0</span></button>
+        <button class="tab" data-tab="users">Utilisateurs <span class="tcnt" id="cntUsers">0</span></button>
+        <button class="tab" data-tab="sec">Sécurité & IP <span class="tcnt" id="cntAlerts">0</span></button>
+        <button class="tab" data-tab="fx">FeexPay & Trésorerie</button>
+        <button class="tab" data-tab="cfg">Paramètres</button>
+      </div>
+    </div>
+
+    <!-- TAB RETRAITS -->
+    <section id="tab-wd" class="card">
+      <div class="split" style="margin-bottom:12px">
+        <div>
+          <h2 class="h2">Demandes de retrait (11 moyens)</h2>
+          <p class="sub">Validation admin 24h–48h max · Paiement manuel ou automatique via API FeexPay.</p>
+        </div>
+        <div class="row">
+          <span class="chip warn" id="wdPendingBadge">0 en attente</span>
+          <button type="button" class="btn btn-ghost sm" data-csv="withdrawals">Export CSV</button>
+        </div>
+      </div>
+      <div class="filters" id="wdFilters">
+        <button class="fchip on" data-st="pending">En attente</button>
+        <button class="fchip" data-st="approved">Approuvé</button>
+        <button class="fchip" data-st="processing">En traitement</button>
+        <button class="fchip" data-st="paid">Payé</button>
+        <button class="fchip" data-st="refused">Refusé / Annulé</button>
+        <button class="fchip" data-st="all">Tout</button>
+      </div>
+      <div id="wdAdminList"></div>
+    </section>
+
+    <!-- TAB PAIEMENTS ENTRANTS -->
+    <section id="tab-pay" class="card hidden">
+      <div class="split" style="margin-bottom:12px">
+        <div>
+          <h2 class="h2">Activations & Dépôts entrants</h2>
+          <p class="sub">Vérifiez les paiements FeexPay ou les références Mobile Money soumises par les clients.</p>
+        </div>
+        <span class="chip warn" id="payPendingBadge">0 à vérifier</span>
+      </div>
+      <div class="filters" id="payFilters">
+        <button class="fchip on" data-st="pending">À vérifier / En cours</button>
+        <button class="fchip" data-st="paid">Confirmés</button>
+        <button class="fchip" data-st="failed">Échoués</button>
+        <button class="fchip" data-st="all">Tout</button>
+      </div>
+      <div id="payAdminList"></div>
+    </section>
+
+    <!-- TAB UTILISATEURS -->
+    <section id="tab-users" class="card hidden">
+      <div class="split" style="margin-bottom:12px">
+        <div>
+          <h2 class="h2">Gestion des comptes</h2>
+          <p class="sub">Contrôle complet : IP, téléphone/appareil, avertissements, bannissement, soldes.</p>
+        </div>
+        <div class="row" style="flex:1;justify-content:flex-end;min-width:220px">
+          <input class="in" id="uSearch" style="max-width:300px" placeholder="Nom, e-mail, tél, code ou IP…">
+          <button type="button" class="btn btn-ghost sm" data-csv="users">CSV</button>
+        </div>
+      </div>
+      <div class="filters" id="uFilters">
+        <button class="fchip on" data-uf="all">Tous</button>
+        <button class="fchip" data-uf="multi">Multi-comptes ⚠</button>
+        <button class="fchip" data-uf="warned">Avertis</button>
+        <button class="fchip" data-uf="banned">Bannis</button>
+        <button class="fchip" data-uf="active">Activés</button>
+        <button class="fchip" data-uf="pending">Non activés</button>
+      </div>
+      <div id="uAdminList"></div>
+    </section>
+
+    <!-- TAB SECURITE, MULTI-COMPTES & IPS -->
+    <section id="tab-sec" class="card hidden">
+      <div class="split" style="margin-bottom:12px">
+        <div>
+          <h2 class="h2">Alertes multi-comptes & Traçabilité IP / Téléphone</h2>
+          <p class="sub">Détection automatique si 2 comptes ou plus utilisent le même appareil ou la même IP.</p>
+        </div>
+        <button type="button" class="btn btn-ghost sm" data-csv="ip_logs">Exporter IPs (CSV)</button>
+      </div>
+
+      <h3 class="lbl" style="margin:12px 0 8px">Alertes actives & résolues</h3>
+      <div id="alertsList"></div>
+
+      <div class="split" style="margin:20px 0 10px">
+        <h3 class="lbl">Journal complet des IPs, téléphones & noms</h3>
+        <input class="in" id="ipSearch" style="max-width:280px" placeholder="Filtrer IP, appareil, nom, téléphone…">
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Utilisateur & Téléphone</th>
+              <th>Adresse IP</th>
+              <th>Appareil / Navigateur</th>
+              <th>Action</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ipTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="lbl" style="margin:20px 0 8px">Journal d'audit administrateur</h3>
+      <div id="auditList"></div>
+    </section>
+
+    <!-- TAB FEEXPAY & TRESORERIE -->
+    <section id="tab-fx" class="card hidden">
+      <div class="split" style="margin-bottom:14px">
+        <div>
+          <h2 class="h2">Intégration FeexPay & Supabase</h2>
+          <p class="sub">Statut API, Webhook sécurisé, tarifs appliqués et bilan financier réel.</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-info sm" id="btnTestFeex">Tester FeexPay</button>
+          <button class="btn btn-ghost sm" id="btnTestSupa">Tester Supabase</button>
+        </div>
+      </div>
+
+      <div class="grid2" id="fxStatusCards" style="margin-bottom:16px"></div>
+
+      <div class="item" style="margin-bottom:16px">
+        <div class="split">
+          <div>
+            <b>URL Webhook à copier dans FeexPay Dashboard</b>
+            <p class="sub num" id="webhookUrlTxt" style="word-break:break-all;margin-top:4px"></p>
+          </div>
+          <button class="btn btn-ghost sm" id="copyWebhookBtn">Copier URL</button>
+        </div>
+      </div>
+
+      <h3 class="lbl" style="margin-bottom:8px">Grille tarifaire FeexPay prise en compte</h3>
+      <div class="tbl-wrap" style="margin-bottom:16px">
+        <table>
+          <thead>
+            <tr><th>Moyen de paiement / retrait</th><th>Catégorie</th><th>Frais FeexPay</th><th>Frais FLUX (selon palier)</th></tr>
+          </thead>
+          <tbody id="provFeesBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="lbl" style="margin-bottom:8px">Derniers Webhooks FeexPay reçus</h3>
+      <div id="fxWebhooksList"></div>
+    </section>
+
+    <!-- TAB PARAMETRES -->
+    <section id="tab-cfg" class="card hidden">
+      <h2 class="h2" style="margin-bottom:4px">Paramètres économiques, FeexPay & Sécurité</h2>
+      <p class="sub" style="margin-bottom:16px">Modifications appliquées en direct sur le serveur et les apps clientes.</p>
+      <form id="cfgForm">
+        <h3 class="lbl" style="margin-bottom:8px">Économie FLUX</h3>
+        <div class="grid2">
+          <div class="field"><label>Frais d'activation (F CFA)</label><input class="in num" type="number" id="cActFee" step="1"></div>
+          <div class="field"><label>Taux de conversion (FLX pour 1 F CFA)</label><input class="in num" type="number" id="cFlxPerFca" step="0.1"></div>
+          <div class="field"><label>Minimum retrait (FLX)</label><input class="in num" type="number" id="cMinWd" step="1"></div>
+          <div class="field"><label>Bonus parrainage actif (FLX)</label><input class="in num" type="number" id="cRefBonus" step="1"></div>
+          <div class="field"><label>Constante minage K_RATE</label><input class="in num" type="number" id="cKRate" step="0.0001"></div>
+          <div class="field"><label>Sessions de minage max / jour</label><input class="in num" type="number" id="cMaxSes" step="1" min="1"></div>
+        </div>
+
+        <h3 class="lbl" style="margin:14px 0 8px">Frais FeexPay & Répartition</h3>
+        <div class="grid2">
+          <div class="field"><label>Frais Pay-in Mobile Money FeexPay (%)</label><input class="in num" type="number" id="cFxPayin" step="0.1"></div>
+          <div class="field"><label>Frais Payout Mobile Money FeexPay (%)</label><input class="in num" type="number" id="cFxMomo" step="0.1"></div>
+          <div class="field"><label>Frais Carte Visa/Mastercard UEMOA (%)</label><input class="in num" type="number" id="cFxCardU" step="0.1"></div>
+          <div class="field"><label>Frais Carte Visa/Mastercard International (%)</label><input class="in num" type="number" id="cFxCardI" step="0.1"></div>
+          <div class="field">
+            <label>Imputation des frais FeexPay sur retrait</label>
+            <select class="in" id="cFxBearer">
+              <option value="user">Déduits du montant retiré (transparence client)</option>
+              <option value="operator">Absorbés par la marge opérateur</option>
+            </select>
+          </div>
+          <div class="field"><label>Comptes tolérés par appareil avant alerte/blocage</label><input class="in num" type="number" id="cMaxDevAcc" step="1" min="1"></div>
+        </div>
+
+        <h3 class="lbl" style="margin:14px 0 8px">Sécurité & Accès</h3>
+        <label class="switch-row">
+          <div><b>Bloquer automatiquement la création d'un 2ᵉ compte sur le même appareil</b><div class="sub">Si désactivé, l'inscription génère une alerte rouge pour que vous décidiez (avertir ou bannir).</div></div>
+          <input type="checkbox" id="cBlockMulti">
+        </label>
+        <label class="switch-row">
+          <div><b>Mode maintenance</b><div class="sub">Suspend temporairement les nouvelles inscriptions.</div></div>
+          <input type="checkbox" id="cMaint">
+        </label>
+
+        <div class="grid2" style="margin-top:10px">
+          <div class="field">
+            <label>E-mail administrateur</label>
+            <input class="in" type="email" id="cAdmEmail" placeholder="admin@flux.app">
+          </div>
+          <div class="field">
+            <label>Nouveau mot de passe admin (optionnel, min. 6 car.)</label>
+            <input class="in" type="password" id="cAdmPass" placeholder="Laisser vide pour conserver">
+          </div>
+        </div>
+        <button class="btn btn-acc" type="submit" style="margin-top:6px">Enregistrer toute la configuration</button>
+      </form>
+    </section>
+  </section>
+</div>
+
+<div class="modal-bk" id="modalBk"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtF=n=>Math.round(n).toLocaleString('fr-FR')+' F';
+const fmtFLX=n=>Math.round(n).toLocaleString('fr-FR')+' FLX';
+const fmtD=ts=>new Date(ts).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const K_ADM='flux.admin.token';
+let admToken=localStorage.getItem(K_ADM)||'';
+let DATA=null, wdFilter='pending', payFilter='pending', uFilter='all', curTab='wd';
+
+function toast(msg,type='info'){
+  const t=document.createElement('div');t.className='toast';
+  t.style.borderColor=type==='err'?'var(--err)':type==='ok'?'var(--acc)':'var(--line2)';
+  t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3600);
+}
+function openModal(html){$('#modalBox').innerHTML=html;$('#modalBk').classList.add('on');}
+function closeModal(){$('#modalBk').classList.remove('on');}
+$('#modalBk').addEventListener('click',e=>{if(e.target.id==='modalBk')closeModal();});
+
+function promptModal({title,label,placeholder='',defaultValue='',okLabel='Confirmer',danger=false}){
+  return new Promise(resolve=>{
+    openModal(`
+      <h3 class="h2" style="margin-bottom:10px">${esc(title)}</h3>
+      <div class="field"><label>${esc(label)}</label><input class="in" id="pmIn" value="${esc(defaultValue)}" placeholder="${esc(placeholder)}"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-ghost" id="pmNo" style="flex:1">Annuler</button>
+        <button class="btn ${danger?'btn-danger':'btn-acc'}" id="pmOk" style="flex:1">${esc(okLabel)}</button>
+      </div>
+    `);
+    const inp=$('#pmIn');inp.focus();
+    $('#pmNo').onclick=()=>{closeModal();resolve(null);};
+    $('#pmOk').onclick=()=>{const v=inp.value;closeModal();resolve(v);};
+  });
+}
+
+async function api(url, opts={}){
+  const res=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(admToken?{Authorization:'Bearer '+admToken}:{}),...(opts.headers||{})}});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){
+    if(res.status===401||res.status===403){admToken='';localStorage.removeItem(K_ADM);showLogin();}
+    throw new Error(data.error||'Erreur serveur');
+  }
+  return data;
+}
+
+function showLogin(){$('#admApp').classList.add('hidden');$('#admLogin').classList.remove('hidden');}
+function showApp(){$('#admLogin').classList.add('hidden');$('#admApp').classList.remove('hidden');}
+
+$('#admLoginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({email:$('#admEmail').value.trim(),password:$('#admPass').value})});
+    admToken=r.token;localStorage.setItem(K_ADM,admToken);
+    $('#admPass').value='';showApp();await loadDashboard();
+  }catch(err){toast(err.message,'err');}
+});
+
+$('#admLogout').addEventListener('click',()=>{admToken='';localStorage.removeItem(K_ADM);showLogin();});
+$('#admRefresh').addEventListener('click',()=>loadDashboard().then(()=>toast('Données actualisées ✅','ok')));
+
+function levelLabel(refs){
+  if(refs>=200)return 'L5 · Apex';if(refs>=80)return 'L4 · Élite';if(refs>=30)return 'L3 · Perf';
+  if(refs>=12)return 'L2 · Prog';if(refs>=4)return 'L1 · Starter';return 'L0 · Verrouillé';
+}
+
+async function loadDashboard(){
+  if(!admToken)return;
+  DATA=await api('/api/admin/dashboard');
+  renderKpis();renderWithdrawals();renderPayments();renderUsers();renderSecurity();renderFeexPay();renderConfig();
+}
+
+function renderKpis(){
+  const s=DATA.stats;
+  const pct=Math.min(100,Math.round(s.activatedUsers/s.goalAccounts*100));
+  const resColor=s.reserveRemainingFca>=0?'var(--acc)':'var(--err)';
+  $('#admKpis').innerHTML=`
+    <div class="card kpi"><span class="lbl">Comptes activés</span><b class="num">${s.activatedUsers} / ${s.goalAccounts}</b>
+      <span class="sub">${s.totalUsers} inscrits · ${s.bannedUsers} bannis</span><div class="progress"><i style="width:${pct}%"></i></div></div>
+    <div class="card kpi"><span class="lbl">CA Brut · Net Pay-in</span><b class="num">${fmtF(s.grossFca)}</b>
+      <span class="sub num">FeexPay Pay-in : −${fmtF(s.estimatedPayinFees)}</span></div>
+    <div class="card kpi"><span class="lbl">Réserve Retraits (35 %)</span><b class="num" style="color:${resColor}">${fmtF(s.reserveRemainingFca)}</b>
+      <span class="sub num">Enveloppe ${fmtF(s.reserveFca)} · Payé ${fmtF(s.paidFca)}</span></div>
+    <div class="card kpi"><span class="lbl">Marge Nette Opérateur</span><b class="num" style="color:var(--acc)">${fmtF(s.netOperatorProfitFca)}</b>
+      <span class="sub num">Base ${fmtF(s.marginBaseFca)} + FLUX ${fmtF(s.fluxFeesKeptFca)}</span></div>
+    <div class="card kpi"><span class="lbl">Retraits & Paiements</span><b class="num" style="color:var(--warn)">${s.pendingWithdrawCount} / ${s.pendingPaymentsCount}</b>
+      <span class="sub num">Engagé : ${fmtF(s.pendingWithdrawFca)}</span></div>
+    <div class="card kpi"><span class="lbl">Alertes Multi-Comptes</span><b class="num" style="color:${s.openAlertsCount?'var(--err)':'var(--acc)'}">${s.openAlertsCount}</b>
+      <span class="sub">${s.warnedUsers} compte(s) averti(s)</span></div>
+  `;
+  const pendWd=DATA.withdrawals.filter(w=>w.status==='pending').length;
+  const pendPay=DATA.paymentOrders.filter(p=>['pending','awaiting_admin'].includes(p.status)).length;
+  $('#wdPendingBadge').textContent=pendWd+' en attente';
+  $('#payPendingBadge').textContent=pendPay+' à vérifier';
+  $('#cntWd').textContent=pendWd;
+  $('#cntPay').textContent=pendPay;
+  $('#cntUsers').textContent=DATA.users.length;
+  const alEl=$('#cntAlerts');alEl.textContent=s.openAlertsCount;alEl.classList.toggle('alert',s.openAlertsCount>0);
+  $('#admSubtitle').textContent=`${DATA.supabaseInfo.dbProvider.toUpperCase()} · FeexPay ${DATA.feexpayInfo.env.toUpperCase()} (${DATA.feexpayInfo.configured?'Connecté':'En attente de clés'})`;
+}
+
+function renderWithdrawals(){
+  const fxOk=DATA.feexpayInfo.configured;
+  const list=DATA.withdrawals.filter(w=>{
+    if(wdFilter==='all')return true;
+    if(wdFilter==='refused')return w.status==='refused'||w.status==='cancelled';
+    return w.status===wdFilter;
+  });
+  const stMap={pending:['warn','En attente (24h–48h)'],approved:['info','Approuvé'],processing:['info','En traitement'],paid:['acc','Payé'],refused:['err','Refusé'],cancelled:['err','Annulé']};
+  $('#wdAdminList').innerHTML=list.length?list.map(w=>{
+    const hrs=Math.max(0,Math.floor((Date.now()-w.created_at)/36e5));
+    const slaChip=w.status==='pending'?(hrs>=48?'<span class="chip err">⚠ +48h ('+hrs+'h)</span>':hrs>=24?'<span class="chip warn">⏱ '+hrs+'h / 48h</span>':'<span class="chip info">'+hrs+'h</span>'):'';
+    const st=stMap[w.status]||['','—'];
+    const open=['pending','approved','processing'].includes(w.status);
+    return `<div class="item">
+      <div class="split">
+        <div style="flex:1;min-width:220px">
+          <div class="row"><b class="num">${esc(w.id)}</b><b>${esc(w.user_name)}</b>${w.user_banned?'<span class="chip err">Banni</span>':''}</div>
+          <div class="sub" style="margin-top:3px">${esc(w.email)} · IP : <span class="num">${esc(w.user_ip||'—')}</span></div>
+          <div class="sub row" style="margin-top:4px;gap:6px">${fluxProvLogo(w.provider,20)}<b>${esc(w.provider)}</b><span>· <b class="num">${esc(w.phone)}</b> · ${levelLabel(w.active_refs)} (${w.active_refs} filleuls) · ${fmtD(w.created_at)}</span></div>
+          ${w.feexpay_ref?`<div class="sub num" style="color:var(--info);margin-top:3px">Réf FeexPay : ${esc(w.feexpay_ref)} (${esc(w.feexpay_status||'—')})</div>`:''}
+        </div>
+        <div class="amt-col">
+          <b class="num" style="font-size:16px;color:var(--acc)">Net client : ${fmtF(w.net_fca)}</b>
+          <div class="sub num">${fmtFLX(w.amount_flx)} · FeexPay ${w.gateway_fee_pct||1.5}% (−${fmtF(w.gateway_fee_fca||0)})</div>
+          <div class="row" style="justify-content:flex-end;margin-top:5px"><span class="chip ${st[0]}">${st[1]}</span>${slaChip}</div>
+        </div>
+      </div>
+      ${w.admin_note?`<div class="sub" style="margin-top:7px">Note : ${esc(w.admin_note)}</div>`:''}
+      <div class="row" style="margin-top:10px">
+        ${w.status==='pending'?`<button class="btn btn-info sm" data-wd-act="approve" data-id="${w.id}">Approuver</button>`:''}
+        ${['pending','approved'].includes(w.status)?`<button class="btn btn-ghost sm" data-wd-act="processing" data-id="${w.id}">En traitement</button>`:''}
+        ${open?`<button class="btn btn-acc sm" data-wd-act="feexpay_payout" data-id="${w.id}" title="${fxOk?'Envoyer via FeexPay API':'Configurer FEEXPAY_API_KEY dans .env'}">${fxOk?'Payer via FeexPay ⚡':'Payer FeexPay (Clé .env)'}</button>`:''}
+        ${w.feexpay_ref&&open?`<button class="btn btn-info sm" data-wd-act="sync_feexpay" data-id="${w.id}">Sync FeexPay</button>`:''}
+        ${open?`<button class="btn btn-ghost sm" data-wd-act="pay" data-id="${w.id}">Marquer Payé Manuel ✅</button>`:''}
+        ${open?`<button class="btn btn-danger sm" data-wd-act="refuse" data-id="${w.id}">Refuser & Rembourser</button>`:''}
+      </div>
+    </div>`;
+  }).join(''):'<p class="sub">Aucune demande dans cette catégorie.</p>';
+}
+
+function renderPayments(){
+  const list=DATA.paymentOrders.filter(p=>{
+    if(payFilter==='all')return true;
+    if(payFilter==='pending')return ['pending','awaiting_admin'].includes(p.status);
+    return p.status===payFilter;
+  });
+  const stMap={pending:['info','FeexPay en cours'],awaiting_admin:['warn','Validation admin requise'],paid:['acc','Payé & Validé'],failed:['err','Échoué / Refusé'],cancelled:['err','Annulé']};
+  $('#payAdminList').innerHTML=list.length?list.map(p=>{
+    const st=stMap[p.status]||['','—'];
+    const canAct=['pending','awaiting_admin'].includes(p.status);
+    return `<div class="item">
+      <div class="split">
+        <div>
+          <div class="row"><b class="num">${esc(p.id)}</b><span class="chip ${p.kind==='activation'?'info':'acc'}">${p.kind==='activation'?'Activation':'Dépôt'}</span><b>${esc(p.user_name)}</b></div>
+          <div class="sub num row" style="margin-top:4px;gap:6px">${fluxProvLogo(p.provider,20)}<span>${esc(p.email)} · <b>${esc(p.provider)}</b> · Tél : ${esc(p.phone||'—')} · ${fmtD(p.created_at)}</span></div>
+          <div class="sub num">Passerelle : ${esc(p.gateway)} · Réf client : <b>${esc(p.client_tx_ref||'—')}</b> · Réf ext : ${esc(p.external_ref||'—')}</div>
+        </div>
+        <div class="amt-col">
+          <b class="num" style="font-size:15px">${fmtF(p.amount_fca)}</b>
+          <div class="sub num">FeexPay −${fmtF(p.feexpay_fee_fca)} · Net ${fmtF(p.net_merchant_fca)}</div>
+          <div style="margin-top:5px"><span class="chip ${st[0]}">${st[1]}</span></div>
+        </div>
+      </div>
+      ${canAct?`<div class="row" style="margin-top:10px">
+        <button class="btn btn-acc sm" data-pay-act="confirm" data-id="${p.id}">Confirmer & Créditer ✅</button>
+        ${p.gateway==='feexpay'?`<button class="btn btn-info sm" data-pay-act="sync" data-id="${p.id}">Vérifier FeexPay</button>`:''}
+        <button class="btn btn-danger sm" data-pay-act="reject" data-id="${p.id}">Rejeter ❌</button>
+      </div>`:''}
+    </div>`;
+  }).join(''):'<p class="sub">Aucune commande de paiement dans ce filtre.</p>';
+}
+
+function renderUsers(){
+  const q=($('#uSearch').value||'').trim().toLowerCase();
+  const list=DATA.users.filter(u=>{
+    if(uFilter==='multi'&&!(u.shared_device_accounts>=2))return false;
+    if(uFilter==='warned'&&!(u.warn_count>0))return false;
+    if(uFilter==='banned'&&!u.banned)return false;
+    if(uFilter==='active'&&!u.activated)return false;
+    if(uFilter==='pending'&&u.activated)return false;
+    if(!q)return true;
+    return u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q)||u.phone.toLowerCase().includes(q)||u.ref_code.toLowerCase().includes(q)||String(u.last_ip||'').toLowerCase().includes(q);
+  });
+  const f=DATA.config.flxPerFca||15;
+  $('#uAdminList').innerHTML=list.length?list.map(u=>`
+    <div class="item ${u.shared_device_accounts>=2&&!u.banned?'alert-open':''}">
+      <div class="split">
+        <div style="flex:1;min-width:230px">
+          <div class="row">
+            <b>${esc(u.name)}</b>
+            <span class="chip ${u.activated?'acc':'warn'}">${u.activated?'Activé':'À activer'}</span>
+            <span class="chip">${levelLabel(u.active_refs)}</span>
+            ${u.banned?'<span class="chip err">🚫 Banni</span>':''}
+            ${u.warn_count?`<span class="chip warn">⚠ ${u.warn_count} avert.</span>`:''}
+            ${u.shared_device_accounts>=2?`<span class="chip err">📱 ${u.shared_device_accounts} comptes sur l'appareil</span>`:''}
+          </div>
+          <div class="sub num" style="margin-top:4px">${esc(u.email)} · ${esc(u.phone)} · Code : ${esc(u.ref_code)} ${u.referred_by?'· Parrain : '+esc(u.referred_by):''}</div>
+          <div class="sub num">IP : <b>${esc(u.last_ip||'—')}</b> · Appareil : ${esc(u.last_device_name||'—')} (${u.device_count||1} appareil(s))</div>
+          <div class="sub num">Filleuls : ${u.active_refs} actifs / ${u.invited_count} invités · Inscrit ${fmtD(u.created_at)}</div>
+          ${u.banned&&u.ban_reason?`<div class="sub" style="color:var(--err);margin-top:3px">Motif ban : ${esc(u.ban_reason)}</div>`:''}
+        </div>
+        <div class="amt-col">
+          <b class="num">${fmtFLX(u.avail_flx)}</b>
+          <div class="sub num">≈ ${fmtF(u.avail_flx/f)} · Attente : ${fmtFLX(u.pending_flx)}</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-info sm" data-u-act="devices" data-email="${esc(u.email)}">IPs & Appareils</button>
+        <button class="btn btn-warn sm" data-u-act="warn" data-email="${esc(u.email)}">Avertir ⚠</button>
+        <button class="btn ${u.banned?'btn-acc':'btn-danger'} sm" data-u-act="${u.banned?'unban':'ban'}" data-email="${esc(u.email)}">${u.banned?'Débannir ✅':'Bannir 🚫'}</button>
+        <button class="btn btn-ghost sm" data-u-act="toggle" data-email="${esc(u.email)}">${u.activated?'Désactiver':'Activer'}</button>
+        <button class="btn btn-ghost sm" data-u-act="adjust" data-email="${esc(u.email)}">Ajuster FLX</button>
+        <button class="btn btn-ghost sm" data-u-act="revoke" data-email="${esc(u.email)}">Déconnecter</button>
+      </div>
+    </div>`).join(''):'<p class="sub">Aucun utilisateur trouvé.</p>';
+}
+
+function renderSecurity(){
+  const alerts=DATA.securityAlerts||[];
+  $('#alertsList').innerHTML=alerts.length?alerts.map(a=>`
+    <div class="item ${a.status==='open'?'alert-open':''}">
+      <div class="split">
+        <div>
+          <div class="row">
+            <span class="chip ${a.status==='open'?'err':a.status==='warned'?'warn':'acc'}">${esc(a.alert_type)} · ${a.accounts_count} comptes</span>
+            <span class="chip">${esc(a.status.toUpperCase())}</span>
+            <span class="sub num">${fmtD(a.updated_at)}</span>
+          </div>
+          <p style="margin-top:6px;font-weight:600">${esc(a.details)}</p>
+          <div class="sub num" style="margin-top:3px">DeviceID : ${esc(a.device_id||'—')} · Dernière IP : ${esc(a.ip||'—')}</div>
+        </div>
+      </div>
+      <div class="subcard-list">
+        ${(a.accounts||[]).map(acc=>`
+          <div class="mini-acc">
+            <div>
+              <b>${esc(acc.name)}</b> <span class="sub num">(${esc(acc.email)} · ${esc(acc.phone)})</span>
+              <div class="sub num">IP : ${esc(acc.last_ip||'—')} · ${acc.banned?'<span style="color:var(--err)">BANNI</span>':acc.warn_count+' avert.'}</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-warn sm" data-u-act="warn" data-alert="${a.id}" data-email="${esc(acc.email)}">Avertir</button>
+              <button class="btn ${acc.banned?'btn-acc':'btn-danger'} sm" data-u-act="${acc.banned?'unban':'ban'}" data-alert="${a.id}" data-email="${esc(acc.email)}">${acc.banned?'Débannir':'Bannir'}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      ${a.status==='open'||a.status==='warned'?`<div class="row" style="margin-top:10px">
+        <button class="btn btn-warn sm" data-al-act="warn_all" data-id="${a.id}">Envoyer avertissement à tous ⚠</button>
+        <button class="btn btn-danger sm" data-al-act="ban_duplicates" data-id="${a.id}">Bannir les doublons (garder 1er) 🚫</button>
+        <button class="btn btn-ghost sm" data-al-act="dismiss" data-id="${a.id}">Ignorer</button>
+      </div>`:''}
+    </div>
+  `).join(''):'<p class="sub">Aucune alerte multi-comptes détectée pour le moment ✅</p>';
+
+  renderIpTable();
+
+  const audits=DATA.auditLogs||[];
+  $('#auditList').innerHTML=audits.length?audits.slice(0,25).map(l=>`
+    <div class="item" style="padding:10px 12px">
+      <div class="split">
+        <div><b class="num">${esc(l.action)}</b> · <span>${esc(l.target||'—')}</span> <span class="sub">${esc(l.details||'')}</span></div>
+        <span class="sub num">${esc(l.ip||'')} · ${fmtD(l.created_at)}</span>
+      </div>
+    </div>
+  `).join(''):'<p class="sub">Aucune action enregistrée.</p>';
+}
+
+function renderIpTable(){
+  const q=($('#ipSearch').value||'').trim().toLowerCase();
+  const rows=(DATA.devicesAndIps||[]).filter(r=>!q||r.user_name.toLowerCase().includes(q)||r.email.toLowerCase().includes(q)||r.user_phone.toLowerCase().includes(q)||r.ip.toLowerCase().includes(q)||String(r.device_name||'').toLowerCase().includes(q));
+  $('#ipTableBody').innerHTML=rows.length?rows.slice(0,80).map(r=>`
+    <tr>
+      <td><b>${esc(r.user_name)}</b> ${r.user_banned?'<span class="chip err">Banni</span>':''}<div class="sub num">${esc(r.user_phone)} · ${esc(r.email)}</div></td>
+      <td class="num"><b>${esc(r.ip)}</b></td>
+      <td>${esc(r.device_name||'—')}<div class="sub num">${esc(r.device_id||'')}</div></td>
+      <td>${esc(r.action)}</td>
+      <td class="num" style="white-space:nowrap">${fmtD(r.created_at)}</td>
+    </tr>
+  `).join(''):'<tr><td colspan="5" class="sub">Aucune connexion enregistrée.</td></tr>';
+}
+
+function renderFeexPay(){
+  const fx=DATA.feexpayInfo, sb=DATA.supabaseInfo, s=DATA.stats;
+  $('#fxStatusCards').innerHTML=`
+    <div class="item" style="margin:0">
+      <div class="split"><b>Passerelle FeexPay API</b><span class="chip ${fx.configured?'acc':'warn'}">${fx.configured?'Clés actives':'En attente de clés .env'}</span></div>
+      <div class="sub num" style="margin-top:6px">Environnement : <b>${esc(fx.env.toUpperCase())}</b> (${esc(fx.baseUrl)})</div>
+      <div class="sub num">Shop ID : ${esc(fx.shopIdMasked||'Non défini')} · Webhook HMAC : ${fx.hasWebhookSecret?'Configuré ✓':'Non défini'}</div>
+      <div class="sub num" style="margin-top:6px">Frais FeexPay estimés : Pay-in ${fmtF(s.estimatedPayinFees)} · Payout ${fmtF(s.payoutFeexpayFca)}</div>
+    </div>
+    <div class="item" style="margin:0">
+      <div class="split"><b>Base de données & Supabase</b><span class="chip ${sb.configured?'acc':'info'}">${sb.dbProvider.toUpperCase()}</span></div>
+      <div class="sub" style="margin-top:6px">SQLite centralisé actif immédiatement (<code>data/flux.db</code>).</div>
+      <div class="sub">Schéma Supabase SQL prêt dans <code>supabase/migrations/</code> (${sb.configured?'Clés Supabase détectées':'Configurer SUPABASE_URL dans .env pour basculer'}).</div>
+    </div>
+  `;
+  $('#webhookUrlTxt').textContent=location.origin+'/api/webhooks/feexpay';
+  $('#provFeesBody').innerHTML=(DATA.providers||[]).map(p=>`
+    <tr>
+      <td><div class="row" style="gap:9px;flex-wrap:nowrap">${fluxProvLogo(p.id,26)}<div><b>${esc(p.name)}</b><div class="sub">${esc(p.countries)}</div></div></div></td>
+      <td>${p.category==='card'?'Carte Bancaire':'Mobile Money'}</td>
+      <td class="num">${p.category==='card'?`${DATA.config.feexpayCardUemoaPct} % UEMOA / ${DATA.config.feexpayCardIntlPct} % Intl`:`${DATA.config.feexpayMomoPayoutPct} %`}</td>
+      <td class="num">2,5 % (L1) → 1,5 % (L5)</td>
+    </tr>
+  `).join('');
+  const wh=DATA.feexpayWebhooks||[];
+  $('#fxWebhooksList').innerHTML=wh.length?wh.map(w=>`
+    <div class="item"><div class="split"><div><b class="num">${esc(w.id)}</b> · ${esc(w.event_type)} · Réf : <b class="num">${esc(w.reference||'—')}</b></div>
+    <div class="row"><span class="chip ${w.signature_valid?'acc':'warn'}">${w.signature_valid?'HMAC OK':'Non signé'}</span><span class="chip ${w.processed?'acc':'info'}">${w.processed?'Traité':'Journalisé'}</span><span class="sub num">${fmtD(w.created_at)}</span></div></div></div>
+  `).join(''):'<p class="sub">Aucun webhook FeexPay reçu pour le moment.</p>';
+}
+
+function renderConfig(){
+  const c=DATA.config;
+  $('#cActFee').value=c.activationFee;$('#cFlxPerFca').value=c.flxPerFca;
+  $('#cMinWd').value=c.minWithdraw;$('#cRefBonus').value=c.refBonus;
+  $('#cKRate').value=c.kRate;$('#cMaxSes').value=c.maxSessionsPerDay;
+  $('#cFxPayin').value=c.feexpayPayinFeePct;$('#cFxMomo').value=c.feexpayMomoPayoutPct;
+  $('#cFxCardU').value=c.feexpayCardUemoaPct;$('#cFxCardI').value=c.feexpayCardIntlPct;
+  $('#cFxBearer').value=c.feexpayFeeBearer||'user';
+  $('#cMaxDevAcc').value=c.maxAccountsPerDevice||1;
+  $('#cBlockMulti').checked=!!c.blockMultiAccountDevice;
+  $('#cMaint').checked=!!c.maintenanceMode;
+  $('#cAdmEmail').value=c.adminEmail||'admin@flux.app';
+}
+
+$('#admTabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab');if(!b)return;
+  curTab=b.dataset.tab;
+  $$('#admTabs .tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['wd','pay','users','sec','fx','cfg'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==curTab));
+});
+
+$('#wdFilters').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;wdFilter=b.dataset.st;$$('#wdFilters .fchip').forEach(x=>x.classList.toggle('on',x===b));renderWithdrawals();});
+$('#payFilters').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;payFilter=b.dataset.st;$$('#payFilters .fchip').forEach(x=>x.classList.toggle('on',x===b));renderPayments();});
+$('#uFilters').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;uFilter=b.dataset.uf;$$('#uFilters .fchip').forEach(x=>x.classList.toggle('on',x===b));renderUsers();});
+$('#uSearch').addEventListener('input',renderUsers);
+$('#ipSearch').addEventListener('input',renderIpTable);
+
+$('#copyWebhookBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('#webhookUrlTxt').textContent);toast('URL Webhook copiée 📋','ok');}catch{toast('Copie impossible','err');}
+});
+$('#btnTestFeex').addEventListener('click',async()=>{
+  try{const r=await api('/api/admin/feexpay/test');toast(r.configured?(r.apiReachable?'FeexPay connecté ✓':'FeexPay injoignable : '+r.error):r.message,r.configured&&r.apiReachable?'ok':'info');}
+  catch(err){toast(err.message,'err');}
+});
+$('#btnTestSupa').addEventListener('click',async()=>{
+  try{const r=await api('/api/admin/supabase/test');toast(r.message,r.ok?'ok':'info');}
+  catch(err){toast(err.message,'err');}
+});
+
+document.addEventListener('click',async e=>{
+  const csvBtn=e.target.closest('[data-csv]');
+  if(csvBtn){
+    const kind=csvBtn.dataset.csv;
+    try{
+      const res=await fetch('/api/admin/export/'+kind,{headers:{Authorization:'Bearer '+admToken}});
+      if(!res.ok)throw new Error('Export impossible');
+      const blob=await res.blob();
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='flux-'+kind+'.csv';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+      toast('Export CSV téléchargé ✅','ok');
+    }catch(err){toast(err.message,'err');}
+    return;
+  }
+
+  const wb=e.target.closest('[data-wd-act]');
+  if(wb){
+    const id=wb.dataset.id, action=wb.dataset.wdAct;
+    let note='', txRef='';
+    if(action==='refuse'){
+      const v=await promptModal({title:'Refuser & rembourser',label:'Motif du refus (visible par le client)',placeholder:'Numéro incorrect / anomalie…',okLabel:'Refuser & Rembourser',danger:true});
+      if(v===null)return;note=v;
+    }else if(action==='pay'){
+      const v=await promptModal({title:'Confirmer le paiement manuel',label:'Référence transaction Mobile Money / Banque',placeholder:'Ex: MP261212.1402.A99',okLabel:'Valider Payé ✅'});
+      if(v===null)return;txRef=v;note=v?'Payé · Réf '+v:'Payé manuellement';
+    }
+    try{
+      await api(`/api/admin/withdrawals/${id}/action`,{method:'POST',body:JSON.stringify({action,note,txRef})});
+      toast('Retrait mis à jour ✅','ok');await loadDashboard();
+    }catch(err){toast(err.message,'err');}
+    return;
+  }
+
+  const pb=e.target.closest('[data-pay-act]');
+  if(pb){
+    const id=pb.dataset.id, action=pb.dataset.payAct;
+    let note='';
+    if(action==='reject'){
+      const v=await promptModal({title:'Rejeter le paiement',label:'Motif du rejet',placeholder:'Référence introuvable ou montant incomplet',okLabel:'Rejeter ❌',danger:true});
+      if(v===null)return;note=v;
+    }
+    try{
+      await api(`/api/admin/payments/${id}/action`,{method:'POST',body:JSON.stringify({action,note})});
+      toast('Paiement mis à jour ✅','ok');await loadDashboard();
+    }catch(err){toast(err.message,'err');}
+    return;
+  }
+
+  const ab=e.target.closest('[data-al-act]');
+  if(ab){
+    const id=ab.dataset.id, action=ab.dataset.alAct;
+    try{
+      await api(`/api/admin/alerts/${id}/action`,{method:'POST',body:JSON.stringify({action})});
+      toast('Action de sécurité exécutée ✅','ok');await loadDashboard();
+    }catch(err){toast(err.message,'err');}
+    return;
+  }
+
+  const ub=e.target.closest('[data-u-act]');
+  if(ub){
+    const email=ub.dataset.email, act=ub.dataset.uAct, alertId=ub.dataset.alert||undefined;
+    try{
+      if(act==='devices'){
+        const u=DATA.users.find(x=>x.email===email);if(!u)return;
+        openModal(`<h3 class="h2" style="margin-bottom:10px">Appareils & IPs · ${esc(u.name)}</h3>
+          <p class="sub num" style="margin-bottom:12px">${esc(u.email)} · ${esc(u.phone)}</p>
+          ${(u.devices||[]).map(d=>`<div class="item"><b>${esc(d.device_name)}</b><div class="sub num">ID : ${esc(d.device_id)}</div><div class="sub num">OS : ${esc(d.os)} · Nav : ${esc(d.browser)} · Écran : ${esc(d.screen||'—')}</div><div class="sub num">IP : ${esc(d.last_ip)} · Vu : ${fmtD(d.last_seen)}</div></div>`).join('')||'<p class="sub">Aucun appareil</p>'}
+          <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeModal()">Fermer</button>`);
+      }else if(act==='warn'){
+        const reason=await promptModal({title:'Envoyer un avertissement officiel',label:'Message affiché immédiatement dans l\u2019application du client',defaultValue:'Avertissement : plusieurs comptes ont été détectés sur le même téléphone. Veuillez n\u2019utiliser qu\u2019un seul compte sous peine de bannissement.',okLabel:'Envoyer avertissement ⚠'});
+        if(reason===null)return;
+        await api(`/api/admin/users/${encodeURIComponent(email)}/warn`,{method:'POST',body:JSON.stringify({reason,alertId})});
+        toast('Avertissement envoyé au client ⚠','ok');await loadDashboard();
+      }else if(act==='ban'||act==='unban'){
+        const shouldBan=act==='ban';
+        const reason=shouldBan
+          ? await promptModal({title:'Bannir le compte',label:'Motif du bannissement',defaultValue:'Multi-comptes non autorisés sur un même appareil.',okLabel:'Bannir définitivement 🚫',danger:true})
+          : 'Compte rétabli par administrateur';
+        if(reason===null)return;
+        await api(`/api/admin/users/${encodeURIComponent(email)}/ban`,{method:'POST',body:JSON.stringify({banned:shouldBan,reason,alertId})});
+        toast(shouldBan?'Compte banni et sessions révoquées 🚫':'Compte débanni ✅','ok');await loadDashboard();
+      }else if(act==='toggle'){
+        await api(`/api/admin/users/${encodeURIComponent(email)}/toggle-activate`,{method:'POST',body:'{}'});
+        toast('Statut compte mis à jour ✅','ok');await loadDashboard();
+      }else if(act==='adjust'){
+        const val=await promptModal({title:'Ajuster le solde FLX',label:'Montant FLX à ajouter (+) ou retirer (−)',placeholder:'Ex: 7500 ou -3000',okLabel:'Suivant'});
+        if(val===null||!val.trim())return;
+        const reason=await promptModal({title:'Motif de l\u2019ajustement',label:'Note comptable',defaultValue:'Ajustement admin',okLabel:'Appliquer'});
+        if(reason===null)return;
+        await api(`/api/admin/users/${encodeURIComponent(email)}/adjust`,{method:'POST',body:JSON.stringify({deltaFlx:Number(val),reason})});
+        toast('Solde ajusté ✅','ok');await loadDashboard();
+      }else if(act==='revoke'){
+        await api(`/api/admin/users/${encodeURIComponent(email)}/revoke-sessions`,{method:'POST',body:'{}'});
+        toast('Toutes les sessions de l\u2019utilisateur ont été fermées 🔒','ok');
+      }
+    }catch(err){toast(err.message,'err');}
+  }
+});
+
+$('#cfgForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    await api('/api/admin/config',{method:'POST',body:JSON.stringify({
+      activationFee:Number($('#cActFee').value),
+      flxPerFca:Number($('#cFlxPerFca').value),
+      minWithdraw:Number($('#cMinWd').value),
+      refBonus:Number($('#cRefBonus').value),
+      kRate:Number($('#cKRate').value),
+      maxSessionsPerDay:Number($('#cMaxSes').value),
+      feexpayPayinFeePct:Number($('#cFxPayin').value),
+      feexpayMomoPayoutPct:Number($('#cFxMomo').value),
+      feexpayCardUemoaPct:Number($('#cFxCardU').value),
+      feexpayCardIntlPct:Number($('#cFxCardI').value),
+      feexpayFeeBearer:$('#cFxBearer').value,
+      maxAccountsPerDevice:Number($('#cMaxDevAcc').value),
+      blockMultiAccountDevice:$('#cBlockMulti').checked,
+      maintenanceMode:$('#cMaint').checked,
+      newAdminEmail:$('#cAdmEmail').value.trim()||undefined,
+      newAdminPassword:$('#cAdmPass').value.trim()||undefined
+    })});
+    $('#cAdmPass').value='';toast('Configuration enregistrée ✅','ok');await loadDashboard();
+  }catch(err){toast(err.message,'err');}
+});
+
+setInterval(()=>{if(admToken&&!document.hidden)loadDashboard().catch(()=>{});},15000);
+if(admToken){showApp();loadDashboard().catch(()=>showLogin());}
+</script>
+</body>
+</html>

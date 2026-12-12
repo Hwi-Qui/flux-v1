@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="logos.js"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -258,9 +259,29 @@ html[data-theme="light"] .console{background:#0B0F0B;color:#9FE84A}
 .fchip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 /* provider */
 .provs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.prov{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);transition:.2s;font-weight:600;font-size:13px}
-.prov .pd{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--fb);color:#0B0F0C}
+.prov{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);transition:.2s;font-weight:600;font-size:13px;text-align:left}
+.prov .pd,.pp-logo{width:30px;height:30px;flex:none;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.prov .pd svg,.pp-logo svg{display:block;width:100%;height:100%}
 .prov.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-dim)}
+.prov-pick{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);transition:.2s;text-align:left}
+.prov-pick:hover{border-color:var(--acc)}
+.prov-pick .pp-l{display:flex;align-items:center;gap:11px;min-width:0}
+.prov-pick .pd{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.prov-pick .pd svg{display:block;width:100%;height:100%}
+.prov-pick .pp-meta{min-width:0}
+.prov-pick .pp-meta b{display:block;font-size:14px}
+.prov-pick .pp-meta span{display:block;font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prov-strip{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;margin-top:8px}
+.prov-strip::-webkit-scrollbar{display:none}
+.prov-pill{display:inline-flex;align-items:center;gap:6px;flex:none;padding:5px 10px 5px 6px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font:600 11.5px var(--fb);color:var(--mut);transition:.18s;white-space:nowrap}
+.prov-pill:hover{border-color:var(--line2);color:var(--txt)}
+.prov-pill.on{border-color:var(--acc);background:var(--acc-dim);color:var(--txt)}
+.prov-pill svg{border-radius:6px;flex:none;display:block}
+.act-provs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;max-height:215px;overflow-y:auto;padding:2px}
+.act-provs-grid .prov{padding:8px 10px;gap:8px}
+.act-provs-grid .prov .pp-logo{width:26px;height:26px;border-radius:8px}
+.warn-banner{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;margin-bottom:16px;background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.45);color:var(--txt)}
+.warn-banner b{color:var(--err)}
 .wdbreak{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px}
 .wdbreak .split{padding:5px 0}
 /* stepper retrait */
@@ -324,8 +345,6 @@ html[data-theme="light"] .codebox{background:#0B0F0B}
   .sbi.active{color:var(--acc);background:var(--acc-dim)}
   .sb-sub{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
   .sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:16px}
-  .simcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11.5px;color:var(--mut)}
-  .simcard b{color:var(--warn);font-size:11px;letter-spacing:.12em}
   .tabbar{display:none}
   .main{padding:26px 32px 40px}
   .toasts{bottom:26px;left:auto;right:26px;transform:none}
@@ -603,10 +622,10 @@ img,svg,canvas{max-width:100%}
 .ac-secure{display:flex;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:600;color:rgba(243,255,230,.88)}
 .ac-secure>*{margin:3px 10px 3px 0}
 .ac-secure>.ic{width:16px;height:16px;flex:none;margin-right:8px}
-.ac-provs{display:inline-flex;flex-wrap:wrap}
-.ac-provs i{font-style:normal;display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 9px;margin:3px 6px 3px 0;border-radius:999px;
-  background:rgba(0,40,20,.34);border:1px solid rgba(255,255,255,.2);text-shadow:none}
-.ac-provs i::before{content:"";width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--c)}
+.ac-provs{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ac-provs .ac-logo-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px 3px 4px;border-radius:999px;
+  background:rgba(0,40,20,.42);border:1px solid rgba(255,255,255,.22);color:#F3FFE6;text-shadow:none}
+.ac-provs .ac-logo-pill svg{border-radius:6px;display:block;flex:none}
 @media(min-width:820px){
   .ac-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-gap:22px 28px;gap:22px 28px;align-items:center}
   .ac-secure{grid-column:1/-1}
@@ -814,7 +833,7 @@ img,svg,canvas{max-width:100%}
         <h2 class="h1">Créer un compte</h2>
         <p class="sub" style="margin-bottom:20px">Rejoignez FLUX en moins d'une minute.</p>
         <div class="field"><label for="rName">Nom complet</label><input class="in" id="rName" placeholder="Awa Koné"><span class="ferr"></span></div>
-        <div class="field"><label for="rPhone">Numéro de téléphone</label><input class="in" id="rPhone" type="tel" placeholder="+225 07 00 00 00 00"><span class="ferr"></span></div>
+        <div class="field"><label for="rPhone">Numéro de téléphone <span style="color:var(--dim)">(vérification sécurité & disponibilité)</span></label><input class="in" id="rPhone" type="tel" placeholder="+225 07 00 00 00 00" autocomplete="tel"><span class="ferr"></span><div class="ref-owner hidden" id="rPhoneStatus" style="margin-top:4px"></div></div>
         <div class="field"><label for="rEmail">Adresse e-mail</label><input class="in" id="rEmail" type="email" placeholder="vous@exemple.com"><span class="ferr"></span></div>
         <div class="field"><label for="rPass">Mot de passe</label>
           <div class="pw-eye"><input class="in" id="rPass" type="password" placeholder="8 caractères minimum">
@@ -846,10 +865,13 @@ img,svg,canvas{max-width:100%}
       <!-- Reset -->
       <form id="aReset" class="auth-sw hidden" novalidate>
         <h2 class="h1">Réinitialisation</h2>
-        <p class="sub" style="margin-bottom:20px">Choisissez votre nouveau mot de passe.</p>
-        <div class="field"><label for="xPass">Nouveau mot de passe</label><input class="in" id="xPass" type="password"></div>
-        <div class="field"><label for="xPass2">Confirmation</label><input class="in" id="xPass2" type="password"></div>
+        <p class="sub" id="xOtpInfo" style="margin-bottom:20px">Saisissez le code OTP à 6 chiffres envoyé à votre e-mail.</p>
+        <div class="field"><label for="xOtp">Code OTP (6 chiffres)</label><input class="in otp-in" id="xOtp" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div>
+        <div class="field"><label for="xPass">Nouveau mot de passe</label><input class="in" id="xPass" type="password" placeholder="8 caractères minimum"></div>
+        <div class="field"><label for="xPass2">Confirmation</label><input class="in" id="xPass2" type="password" placeholder="••••••••"></div>
         <button class="btn btn-acc btn-block" type="submit">Réinitialiser</button>
+        <div class="hr"></div>
+        <p class="sub" style="text-align:center"><button type="button" class="alink" data-show="aForgot">← Renvoyer un code</button></p>
       </form>
     </div>
   </div>
@@ -894,6 +916,13 @@ img,svg,canvas{max-width:100%}
     </header>
 
     <div class="views">
+      <div class="warn-banner hidden" id="globalWarnBanner" role="alert">
+        <div>
+          <b>⚠ Avertissement de sécurité administrateur</b>
+          <p class="sub" id="globalWarnText" style="color:var(--txt);margin-top:4px"></p>
+        </div>
+        <button type="button" class="btn btn-danger sm" id="globalWarnAck">J'ai compris</button>
+      </div>
 
       <!-- ===== ACCUEIL ===== -->
       <section class="view" id="view-home">
@@ -963,9 +992,10 @@ img,svg,canvas{max-width:100%}
                 <button class="ac-btn" id="actBtn" type="button"><span>Activer maintenant</span><i class="ac-arrow"><svg class="ic"><use href="#i-chev"/></svg></i></button>
               </div>
               <div class="ac-secure">
-                <svg class="ic"><use href="#i-shield"/></svg><span>Paiement par Mobile Money</span>
-                <span class="ac-provs"><i style="--c:#FF7900">Orange</i><i style="--c:#FFCC00">MTN</i><i style="--c:#1E8CE0">Moov</i><i style="--c:#1DC4FF">Wave</i></span>
+                <svg class="ic"><use href="#i-shield"/></svg><span>FeexPay · 11 moyens acceptés :</span>
+                <span class="ac-provs" id="homeActProvs"></span>
               </div>
+              <div id="actPendingBox" class="note hidden" style="margin-top:12px"></div>
             </div>
           </section>
 
@@ -1007,8 +1037,9 @@ img,svg,canvas{max-width:100%}
               <button class="btn btn-danger hidden" id="mStop"><svg class="ic"><use href="#i-x"/></svg>Arrêter</button>
             </div>
             <div class="seg" style="margin-top:18px" id="mDurSeg" aria-label="Durée de session">
-              <button data-dur="3600" class="on">1 h</button><button data-dur="14400">4 h</button><button data-dur="28800">8 h</button>
+              <button data-dur="1800">30 min</button><button data-dur="3600" class="on">1 h</button><button data-dur="7200">2 h</button>
             </div>
+            <p class="sub" id="mDailyNote" style="margin-top:10px;font-size:12px">Limite : 1 session de minage par jour.</p>
             <div class="mstats">
               <div class="mstat"><span class="lbl">Cadence</span><b id="mStatRate">—</b></div>
               <div class="mstat"><span class="lbl">Session</span><b id="mStatEarn">0 FLX</b></div>
@@ -1091,26 +1122,41 @@ img,svg,canvas{max-width:100%}
             <div class="card-h"><span class="h2">Demande de retrait</span><span class="chip acc num" id="wdAvail">0 FLX</span></div>
             <div class="field"><label for="wdAmount">Montant (FLX)</label>
               <div class="row"><input class="in" id="wdAmount" type="number" min="0" step="any" placeholder="0.0"><button class="btn btn-ghost sm" id="wdMax">MAX</button></div>
-              <span class="sub" id="wdMinNote">Minimum : 10 FLX</span>
+              <span class="sub" id="wdMinNote">Minimum : 45 000 FLX (3 000 F CFA)</span>
             </div>
-            <div class="field"><label>Moyen de paiement</label>
-              <div class="provs" id="wdProvs">
-                <button type="button" class="prov on" data-p="Orange Money"><span class="pd" style="background:#FF7900">O</span>Orange Money</button>
-                <button type="button" class="prov" data-p="MTN MoMo"><span class="pd" style="background:#FFCC00">M</span>MTN MoMo</button>
-                <button type="button" class="prov" data-p="Moov Money"><span class="pd" style="background:#0066B3">M</span>Moov Money</button>
-                <button type="button" class="prov" data-p="Wave"><span class="pd" style="background:#1DC4FF">W</span>Wave</button>
+            <div class="field"><label>Moyen de retrait (11 canaux FeexPay)</label>
+              <button type="button" class="prov-pick" id="wdProvBtn">
+                <span class="pp-l">
+                  <span class="pd" id="wdProvBadge"></span>
+                  <span class="pp-meta">
+                    <b id="wdProvName">Orange Money</b>
+                    <span id="wdProvMeta">Mobile Money · Frais FeexPay 1,5 %</span>
+                  </span>
+                </span>
+                <span class="chip info">Tout voir (11)</span>
+              </button>
+              <div class="prov-strip" id="wdProvStrip" aria-label="Accès rapide aux 11 moyens de retrait"></div>
+            </div>
+            <div class="field" id="wdPhoneWrap"><label for="wdPhone">Numéro Mobile Money</label><input class="in" id="wdPhone" type="tel" placeholder="+225 07 00 00 00 00"></div>
+            <div id="wdCardWrap" class="hidden">
+              <div class="field"><label for="wdCardNum">Numéro de carte Visa / Mastercard</label><input class="in num" id="wdCardNum" type="text" inputmode="numeric" maxlength="23" placeholder="4532 0000 0000 1234"></div>
+              <div class="grid2" style="gap:10px">
+                <div class="field"><label for="wdCardHolder">Nom du titulaire</label><input class="in" id="wdCardHolder" type="text" placeholder="Nom complet sur la carte"></div>
+                <div class="field"><label for="wdCardZone">Zone carte (FeexPay)</label>
+                  <select class="in" id="wdCardZone"><option value="uemoa">Zone UEMOA (3,5 %)</option><option value="intl">International (3,9 %)</option></select>
+                </div>
               </div>
             </div>
-            <div class="field"><label for="wdPhone">Numéro Mobile Money</label><input class="in" id="wdPhone" type="tel" placeholder="+225 07 00 00 00 00"></div>
             <div class="wdbreak" style="margin-bottom:16px">
               <div class="split"><span class="sub">Montant</span><b class="num" id="wdAmtShow">0 FLX</b></div>
-              <div class="split"><span class="sub">Frais (<span id="wdFeePct">1.5</span> %)</span><b class="num" id="wdFee" style="color:var(--err)">−0 FLX</b></div>
+              <div class="split"><span class="sub">Frais FLUX (<span id="wdFeePct">2,5</span> %)</span><b class="num" id="wdFee" style="color:var(--err)">−0 FLX</b></div>
+              <div class="split"><span class="sub">Frais FeexPay (<span id="wdFxFeePct">1,5</span> %)</span><b class="num" id="wdFxFee" style="color:var(--warn)">−0 FLX</b></div>
               <div class="hr" style="margin:8px 0"></div>
-              <div class="split"><b>Net à recevoir</b><b class="num" id="wdNet" style="color:var(--acc)">0 FLX</b></div>
+              <div class="split"><b>Net à recevoir</b><b class="num" id="wdNet" style="color:var(--acc)">0 FLX (≈ 0 F)</b></div>
               <div class="split"><span class="sub">Plafond hebdomadaire</span><span class="sub num" id="wdCeil">—</span></div>
             </div>
-            <button class="btn btn-acc btn-block" id="wdSubmit"><svg class="ic"><use href="#i-up"/></svg>Confirmer le retrait</button>
-            <p class="sub" style="margin-top:12px;font-size:12px">Chaque demande est vérifiée avant paiement. Vous êtes notifié à chaque changement de statut.</p>
+            <button class="btn btn-acc btn-block" id="wdSubmit"><svg class="ic"><use href="#i-up"/></svg>Envoyer la demande</button>
+            <div class="note" style="margin-top:12px">⏳ <b>Validation administrateur (24 h à 48 h max) :</b> votre demande est vérifiée et approuvée par l'administrateur avant que l'argent soit crédité sur votre Mobile Money.</div>
           </div>
           <div class="card pad rv">
             <div class="card-h"><span class="h2">Demandes récentes</span></div>
@@ -1149,7 +1195,7 @@ img,svg,canvas{max-width:100%}
               <button class="btn btn-ghost" id="rCopy" style="flex:1"><svg class="ic"><use href="#i-copy"/></svg>Copier</button>
               <button class="btn btn-acc" id="rShare" style="flex:1"><svg class="ic"><use href="#i-share"/></svg>Partager</button>
             </div>
-            <div class="note">💡 Récompense : <b id="rBonusTxt">5 FLX</b> par filleul actif. <b>4 filleuls actifs</b> débloquent vos retraits (L1), puis 12, 30, 80 et 200.</div>
+            <div class="note">💡 Récompense : <b id="rBonusTxt">7 500 FLX</b> (500 F CFA) par filleul actif. <b>4 filleuls actifs</b> débloquent vos retraits (L1), puis 12, 30, 80 et 200.</div>
           </div>
           <div class="card pad rv">
             <div class="mstats" style="margin-top:0">
@@ -1260,56 +1306,98 @@ img,svg,canvas{max-width:100%}
 
 <script>
 /* ================================================================
-   FLUX — Persistance : localStorage.
+   FLUX — Backend SQLite centralisé (/api) + cache local.
+   15 FLX = 1 F CFA · K_RATE calibré (0.018 ≈ 225 F/h) · 1 session/jour.
    ================================================================ */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>(p||'')+Math.random().toString(36).slice(2,8).toUpperCase();
-const FLX_FCA=200, K_USERS='flux.users', K_SES='flux.session';
-const CONFIG={activationFee:5000,minWithdraw:10,refBonus:5};
+const K_TOK='flux.token';
+const CONFIG={activationFee:5000,flxPerFca:15,minWithdraw:45000,refBonus:7500,kRate:0.018,maxSessionsPerDay:1};
+const flxPerFca=()=>Number(S?.settings?.flxPerFca||CONFIG.flxPerFca);
+const toFca=flx=>Number(flx||0)/flxPerFca();
 const r4=n=>Math.round(n*1e4)/1e4;
 const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const ST_LBL={reglement:'En règlement','complété':'Complété','en attente':'En attente','échoué':'Échoué'};
 const perHour=s=>s.dur?s.earned/(s.dur/3600):0;
 const deviceName=()=>{const u=navigator.userAgent;const os=/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Appareil';const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Navigateur';return os+' · '+br};
+function getDeviceFingerprint(){
+  let id='';
+  try{id=localStorage.getItem('flux.did')||'';}catch(_){}
+  const scr=`${screen.width}x${screen.height}x${devicePixelRatio||1}`;
+  if(!id){
+    const raw=`${navigator.userAgent}|${scr}|${navigator.hardwareConcurrency||0}|${Intl.DateTimeFormat().resolvedOptions().timeZone||''}|${Math.random().toString(36).slice(2,8)}`;
+    let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
+    id='DEV-'+(h>>>0).toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    try{localStorage.setItem('flux.did',id);}catch(_){}
+  }
+  const u=navigator.userAgent;
+  const os=/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Appareil';
+  const browser=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Navigateur';
+  return {id,name:deviceName(),os,browser,screen:scr};
+}
 function sysNotify(t,b){try{if(!('Notification' in window)||Notification.permission!=='granted')return;
  if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icons/icon-192.png'})).catch(()=>{});else new Notification(t,{body:b})}catch(e){}}
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);toast('Lien copié 📋','ok')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
  try{document.execCommand('copy');toast('Lien copié 📋','ok')}catch(_){toast('Copie impossible.','err')}a.remove()}}
 const fmtF=n=>Math.round(n).toLocaleString('fr-FR')+' F';
-const fmtFLX=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2})+' FLX';
+const fmtFLX=n=>Math.round(n).toLocaleString('fr-FR')+' FLX';
 const fmtD=ts=>new Date(ts).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const fmtDur=s=>{s=Math.max(0,Math.floor(s));const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return h==='00'?m+':'+x:h+':'+m+':'+x};
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 
-const LOCKED_LEVEL={id:'L0',name:'Verrouillé',minRefs:0,ceilFca:0,ceil:0,fee:1.5,bonus:0,desc:'Aucun retrait avant 4 filleuls actifs.'};
-const LEVELS=[
- {id:'L1',tier:'l1',name:'Starter',minRefs:4,ceilFca:10000,ceil:50,fee:1.5,bonus:0,desc:'Premier palier de retrait débloqué après 4 activations.',perks:['Plafond retrait : 10 000 F / sem (50 FLX)','Frais retrait : 1,5 %','Accès au parrainage (+5 FLX / actif)'],cond:'4 filleuls actifs'},
- {id:'L2',tier:'l2',name:'Progression',minRefs:12,ceilFca:25000,ceil:125,fee:1.2,bonus:0.05,desc:'Votre réseau grandit, vos retraits hebdomadaires augmentent.',perks:['Plafond retrait : 25 000 F / sem (125 FLX)','Bonus minage +5 %','Frais retrait : 1,2 %'],cond:'12 filleuls actifs'},
- {id:'L3',tier:'l3',name:'Performance',minRefs:30,ceilFca:60000,ceil:300,fee:1.0,bonus:0.10,desc:'Puissance et plafonds accélérés chaque semaine.',perks:['Plafond retrait : 60 000 F / sem (300 FLX)','Bonus minage +10 %','Frais retrait : 1,0 %','Support prioritaire'],cond:'30 filleuls actifs'},
- {id:'L4',tier:'l4',name:'Élite',minRefs:80,ceilFca:150000,ceil:750,fee:1.0,bonus:0.15,desc:'Le cercle des parrains confirmés.',perks:['Plafond retrait : 150 000 F / sem (750 FLX)','Bonus minage +15 %','Frais retrait : 1,0 %','Accès aux fonctions bêta'],cond:'80 filleuls actifs'},
- {id:'L5',tier:'l5',name:'Apex',minRefs:200,ceilFca:Infinity,ceil:Infinity,fee:0.8,bonus:0.20,desc:'Le sommet du flux : tous les verrous sont levés.',perks:['Plafond retrait : Illimité','Bonus minage +20 %','Frais retrait : 0,8 %','Avantages personnalisés'],cond:'200 filleuls actifs'}
+const LOCKED_LEVEL={id:'L0',name:'Verrouillé',minRefs:0,ceilFca:0,ceil:0,fee:2.5,bonus:0,desc:'Aucun retrait avant 4 filleuls actifs.'};
+const getLevels=()=>{const f=flxPerFca(),rb=S?.settings?.refBonus||CONFIG.refBonus;return[
+ {id:'L1',tier:'l1',name:'Starter',minRefs:4,ceilFca:10000,ceil:10000*f,fee:2.5,bonus:0,desc:'Premier palier de retrait débloqué après 4 activations.',perks:[`Plafond retrait : 10 000 F / sem (${fmtFLX(10000*f)})`,'Frais retrait : 2,5 %',`Parrainage : +${fmtFLX(rb)} (500 F) / actif`],cond:'4 filleuls actifs'},
+ {id:'L2',tier:'l2',name:'Progression',minRefs:12,ceilFca:25000,ceil:25000*f,fee:2.2,bonus:0.05,desc:'Votre réseau grandit, vos retraits hebdomadaires augmentent.',perks:[`Plafond retrait : 25 000 F / sem (${fmtFLX(25000*f)})`,'Bonus minage +5 %','Frais retrait : 2,2 %'],cond:'12 filleuls actifs'},
+ {id:'L3',tier:'l3',name:'Performance',minRefs:30,ceilFca:60000,ceil:60000*f,fee:2.0,bonus:0.10,desc:'Puissance et plafonds accélérés chaque semaine.',perks:[`Plafond retrait : 60 000 F / sem (${fmtFLX(60000*f)})`,'Bonus minage +10 %','Frais retrait : 2,0 %','Support prioritaire'],cond:'30 filleuls actifs'},
+ {id:'L4',tier:'l4',name:'Élite',minRefs:80,ceilFca:150000,ceil:150000*f,fee:1.8,bonus:0.15,desc:'Le cercle des parrains confirmés.',perks:[`Plafond retrait : 150 000 F / sem (${fmtFLX(150000*f)})`,'Bonus minage +15 %','Frais retrait : 1,8 %','Accès aux fonctions bêta'],cond:'80 filleuls actifs'},
+ {id:'L5',tier:'l5',name:'Apex',minRefs:200,ceilFca:Infinity,ceil:Infinity,fee:1.5,bonus:0.20,desc:'Le sommet du flux : tous les verrous sont levés.',perks:['Plafond retrait : Illimité','Bonus minage +20 %','Frais retrait : 1,5 %','Validation admin prioritaire'],cond:'200 filleuls actifs'}
+]};
+const ALL_PROVIDERS=[
+  {id:'mixx_yas',name:'Mixx by Yas',badge:'MY',color:'#F59E0B',cat:'momo',fee:1.5,sub:'Togo · Sénégal',ph:'+228 90 00 00 00'},
+  {id:'moov_money',name:'Moov Money',badge:'MV',color:'#0066B3',cat:'momo',fee:1.5,sub:'Bénin · CI · Togo · BF',ph:'+229 95 00 00 00'},
+  {id:'orange_money',name:'Orange Money',badge:'OM',color:'#FF7900',cat:'momo',fee:1.5,sub:'CI · Sénégal · BF · Mali',ph:'+225 07 00 00 00 00'},
+  {id:'wave',name:'Wave',badge:'WV',color:'#1DC4FF',cat:'momo',fee:1.5,sub:'Sénégal · Côte d’Ivoire',ph:'+225 01 00 00 00 00'},
+  {id:'celtiis',name:'Celtiis',badge:'CL',color:'#00A859',cat:'momo',fee:1.5,sub:'Bénin',ph:'+229 40 00 00 00'},
+  {id:'coris_money',name:'Coris Money',badge:'CR',color:'#C8102E',cat:'momo',fee:1.5,sub:'Burkina · Bénin · UEMOA',ph:'+226 70 00 00 00'},
+  {id:'airtel_money',name:'Airtel Money',badge:'AT',color:'#E11D48',cat:'momo',fee:1.5,sub:'Niger · Congo · Gabon',ph:'+242 05 000 00 00'},
+  {id:'free_money',name:'Free Money',badge:'FR',color:'#D9232E',cat:'momo',fee:1.5,sub:'Sénégal (Yas)',ph:'+221 76 000 00 00'},
+  {id:'b_mo',name:'B-MO',badge:'BM',color:'#6366F1',cat:'momo',fee:1.5,sub:'Afrique de l’Ouest',ph:'+229 90 00 00 00'},
+  {id:'visa_mastercard',name:'Visa / Mastercard',badge:'VM',color:'#1D4ED8',cat:'card',fee:3.5,sub:'UEMOA 3,5 % · Intl 3,9 %',ph:'4532 0000 0000 1234'},
+  {id:'mtn_momo',name:'MTN MoMo',badge:'MT',color:'#FFCC00',cat:'momo',fee:1.5,sub:'Bénin · CI · Congo · Cameroun',ph:'+229 97 00 00 00'}
 ];
-const PROV_COLORS={'Orange Money':'#FF7900','MTN MoMo':'#FFCC00','Moov Money':'#0066B3','Wave':'#1DC4FF'};
+const getProv=n=>ALL_PROVIDERS.find(p=>p.name===n||p.id===n)||ALL_PROVIDERS[2];
 
-/* ---------- Store ---------- */
-const getUsers=()=>jget(K_USERS,{});
-const saveUsers=u=>localStorage.setItem(K_USERS,JSON.stringify(u));
-const getSession=()=>jget(K_SES,null)||(()=>{try{return JSON.parse(sessionStorage.getItem(K_SES))}catch(e){return null}})();
-const setSession=(s,remember=true)=>{(remember?localStorage:sessionStorage).setItem(K_SES,JSON.stringify(s))};
-const clearSession=()=>{localStorage.removeItem(K_SES);sessionStorage.removeItem(K_SES)};
-let S=null, curEmail=null;
-const save=()=>{try{if(curEmail&&S)localStorage.setItem('flux.data.'+curEmail,JSON.stringify(S))}catch(e){}};
-const loadData=e=>jget('flux.data.'+e,null);
-
-function newState(profile,referredBy){return{
- profile,activated:false,balances:{avail:0,pending:0},totalMined:0,
- mining:{running:false,paused:false,startTs:0,lastTick:0,elapsedMs:0,duration:3600,rate:48,sessionEarn:0,samples:[],log:[],sessions:[]},
- txs:[],withdrawals:[],notifs:[],security:[],
- refs:{code:'FLX-'+uid().slice(0,5),invited:[]},
- settings:{theme:'dark',lang:'fr',activationFee:5000,minWithdraw:10,refBonus:5,nprefs:{pay:true,sec:true,info:true},referredBy:referredBy||null}
-}}
+/* ---------- API & Session ---------- */
+const getToken=()=>localStorage.getItem(K_TOK)||sessionStorage.getItem(K_TOK)||'';
+const setToken=(tok,remember=true)=>{(remember?localStorage:sessionStorage).setItem(K_TOK,tok)};
+const clearSession=()=>{localStorage.removeItem(K_TOK);sessionStorage.removeItem(K_TOK)};
+let S=null;
+const save=()=>{try{if(S)localStorage.setItem('flux.cache',JSON.stringify(S))}catch(e){}};
+async function api(url,opts={}){
+ const tok=getToken();const df=getDeviceFingerprint();
+ const res=await fetch(url,{...opts,headers:{'Content-Type':'application/json','X-Device-Id':df.id,...(tok?{Authorization:'Bearer '+tok}:{}),...(opts.headers||{})}});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok){
+  if(data.banned){clearSession();S=null;$('#app')?.classList.remove('on');$('#auth')?.classList.remove('hidden');}
+  throw new Error(data.error||'Erreur réseau');
+ }
+ return data;
+}
+function applyState(st){if(!st)return;S=st;save();badge();renderWarnings();}
+function renderWarnings(){
+ const b=$('#globalWarnBanner'),tEl=$('#globalWarnText');if(!b||!tEl||!S)return;
+ const w=(S.warnings||[]).find(x=>!x.acknowledged);
+ if(!w){b.classList.add('hidden');b.dataset.wid='';return;}
+ b.classList.remove('hidden');b.dataset.wid=w.id;tEl.textContent=w.reason;
+}
+$('#globalWarnAck')?.addEventListener('click',async()=>{
+ const wid=$('#globalWarnBanner')?.dataset.wid;if(!wid)return;
+ try{const r=await api(`/api/warnings/${wid}/ack`,{method:'POST',body:'{}'});applyState(r.state);toast('Avertissement confirmé.','info');}
+ catch(err){toast(err.message,'err');}
+});
 
 /* ---------- i18n (extrait) ---------- */
 const I18N={fr:{home:'Accueil',mining:'Minage',wallet:'Portefeuille',activity:'Activité',profile:'Profil',withdraw:'Retrait',levels:'Niveaux FLUX',referral:'Parrainage',notifications:'Notifications',settings:'Paramètres'},
@@ -1336,18 +1424,15 @@ function confirmModal({title,body,ok='Confirmer',danger=false}){return new Promi
 
 /* ---------- Helpers métier ---------- */
 const activeRefs=()=>S?(S.refs?.invited||[]).filter(i=>i.active).length:0;
-const lvlIdx=()=>{const n=activeRefs();let i=-1;LEVELS.forEach((l,j)=>{if(n>=l.minRefs)i=j});return i};
-const curLevel=()=>{const i=lvlIdx();return i<0?LOCKED_LEVEL:LEVELS[i]};
-const nextLockTier=()=>{const i=lvlIdx();return i<LEVELS.length-1?LEVELS[i+1]:null};
+const lvlIdx=()=>{const n=activeRefs(),lv=getLevels();let i=-1;lv.forEach((l,j)=>{if(n>=l.minRefs)i=j});return i};
+const curLevel=()=>{const i=lvlIdx(),lv=getLevels();return i<0?LOCKED_LEVEL:lv[i]};
+const nextLockTier=()=>{const i=lvlIdx(),lv=getLevels();return i<lv.length-1?lv[i+1]:null};
 const feePct=()=>curLevel().fee;
 const miningMult=()=>1+curLevel().bonus;
 const weekStartTs=()=>{const d=new Date();const day=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-day);return d.getTime()};
 const weekUsedFLX=()=>{const ws=weekStartTs();return (S?.withdrawals||[]).filter(w=>w.ts>=ws&&!['refused','cancelled'].includes(w.status)).reduce((a,w)=>a+w.amount,0)};
 const requireOnline=()=>navigator.onLine?true:(toast('Hors ligne — opération financière suspendue.','err'),false);
 const requireActive=()=>S.activated?true:(toast('Activez votre compte pour continuer.','err'),go('home'),false);
-function notify(type,title,body){const np=S.settings.nprefs;if((type==='payment'&&!np.pay)||(type==='security'&&!np.sec)||(type==='system'&&!np.info))return;if(document.hidden)sysNotify(title,body);S.notifs.unshift({id:uid('N'),type,title,body,ts:Date.now(),read:false});if(S.notifs.length>60)S.notifs.pop();save();badge()}
-function seclog(ev){S.security.unshift({ev,ts:Date.now(),dev:deviceName()});save()}
-function mkTx(type,amount,status,note,daysAgo=0){return{id:'TX-'+uid(),ts:Date.now()-daysAgo*864e5,type,amount,status,note,valFCA:amount*FLX_FCA}}
 function badge(){const n=S?S.notifs.filter(x=>!x.read).length:0;const b=$('#bellBadge');b.textContent=n;b.classList.toggle('hidden',!n)}
 
 /* ---------- Thème ---------- */
@@ -1397,27 +1482,54 @@ let io;function reveal(){io?.disconnect();io=new IntersectionObserver(es=>es.for
 function showAuth(id){$$('.auth-sw').forEach(f=>f.classList.add('hidden'));const f=$('#'+id);f.classList.remove('hidden');
  f.classList.add('sw-out');requestAnimationFrame(()=>f.classList.remove('sw-out'));
  $$('[data-auth-tab]').forEach(b=>{const on=b.dataset.authTab===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});}
-function checkRefOwner(){
+let refLookupTimer=null;
+async function checkRefOwner(){
  const inp=$('#rRef'),box=$('#rRefBox'),out=$('#rRefOwner');if(!inp||!box||!out)return null;
  const code=inp.value.trim().toUpperCase();
  setErr(inp,'');box.classList.remove('valid','invalid');
- if(!code){out.classList.add('hidden');out.className='ref-owner hidden';out.innerHTML='';return null}
- const users=getUsers();
- const parent=Object.values(users).find(u=>loadData(u.email)?.refs?.code===code);
- if(parent){
-  const ownerName=loadData(parent.email)?.profile?.name||parent.name;
-  const ini=ownerName.split(' ').filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'FL';
-  box.classList.add('valid');out.className='ref-owner ok';
-  out.innerHTML=`<span class="ref-av">${esc(ini)}</span><span>Parrain : <b>${esc(ownerName)}</b> · Code vérifié ✓</span>`;
-  return parent;
- }
- if(code.length>=4){
-  box.classList.add('invalid');out.className='ref-owner err';
-  out.innerHTML=`<span class="ref-av">!</span><span>Aucun propriétaire trouvé pour ce code</span>`;
- }else{out.className='ref-owner hidden';out.innerHTML=''}
- return null;
+ if(!code){out.className='ref-owner hidden';out.innerHTML='';return null}
+ if(code.length<4){out.className='ref-owner hidden';out.innerHTML='';return null}
+ try{
+  const res=await api('/api/ref/lookup?code='+encodeURIComponent(code));
+  if($('#rRef').value.trim().toUpperCase()!==code)return null;
+  if(res.found){
+   const ini=res.name.split(' ').filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'FL';
+   box.classList.add('valid');out.className='ref-owner ok';
+   out.innerHTML=`<span class="ref-av">${esc(ini)}</span><span>Parrain : <b>${esc(res.name)}</b> · Code vérifié ✓</span>`;
+   return res;
+  }else{
+   box.classList.add('invalid');out.className='ref-owner err';
+   out.innerHTML=`<span class="ref-av">!</span><span>Aucun propriétaire trouvé pour ce code</span>`;
+   return null;
+  }
+ }catch(e){return null;}
 }
-$('#rRef').addEventListener('input',()=>{const p=$('#rRef').selectionStart;$('#rRef').value=$('#rRef').value.toUpperCase();try{$('#rRef').setSelectionRange(p,p)}catch(_){}checkRefOwner()});
+$('#rRef').addEventListener('input',()=>{const p=$('#rRef').selectionStart;$('#rRef').value=$('#rRef').value.toUpperCase();try{$('#rRef').setSelectionRange(p,p)}catch(_){}clearTimeout(refLookupTimer);refLookupTimer=setTimeout(checkRefOwner,180)});
+let phoneLookupTimer=null, regPhoneState=null;
+async function checkRegPhone(force=false){
+ const inp=$('#rPhone'),out=$('#rPhoneStatus');if(!inp||!out)return null;
+ const raw=inp.value.trim();
+ setErr(inp,'');
+ const digits=raw.replace(/\D/g,'');
+ if(!raw||(!force&&digits.length<6)){
+  out.className='ref-owner hidden';out.innerHTML='';regPhoneState=null;return null;
+ }
+ try{
+  const res=await fetch('/api/auth/check-phone?phone='+encodeURIComponent(raw)).then(r=>r.json()).catch(()=>null);
+  if(!res||$('#rPhone').value.trim()!==raw)return null;
+  regPhoneState={raw,...res};
+  if(res.valid&&res.available){
+   out.className='ref-owner ok';
+   out.innerHTML=`<span class="ref-av">✓</span><span>Numéro valide et disponible${res.country?' · <b>'+esc(res.country)+'</b>':''}</span>`;
+  }else{
+   out.className='ref-owner err';
+   out.innerHTML=`<span class="ref-av">!</span><span>${esc(res.reason||'Numéro invalide ou déjà utilisé')}</span>`;
+  }
+  return regPhoneState;
+ }catch(_){return null;}
+}
+$('#rPhone')?.addEventListener('input',()=>{regPhoneState=null;clearTimeout(phoneLookupTimer);phoneLookupTimer=setTimeout(()=>checkRegPhone(false),320)});
+$('#rPhone')?.addEventListener('blur',()=>{checkRegPhone(true)});
 let regCtx=null;
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target.id;
@@ -1425,52 +1537,71 @@ document.addEventListener('submit',async e=>{
  if(f==='aReg')return doRegister();
  if(f==='aForgot')return doForgot();
  if(f==='aReset')return doReset();
- 
 });
 function setErr(inp,msg){const s=inp.parentElement.querySelector('.ferr');if(s)s.textContent=msg||'';}
 function validReg(){let ok=true;const n=$('#rName'),p=$('#rPhone'),em=$('#rEmail'),pw=$('#rPass'),pw2=$('#rPass2');
  [[n,n.value.trim().length>=3,'Nom trop court'],[p,/^[+\d][\d\s.-]{7,17}$/.test(p.value.trim()),'Numéro invalide'],[em,/^\S+@\S+\.\S+$/.test(em.value.trim()),'E-mail invalide'],[pw,pw.value.length>=8,'8 caractères minimum'],[pw2,pw.value===pw2.value,'Les mots de passe diffèrent']]
  .forEach(([i,c,m])=>{setErr(i,c?'':m);if(!c)ok=false});
+ if(regPhoneState&&regPhoneState.raw===p.value.trim()&&!(regPhoneState.valid&&regPhoneState.available)){
+  setErr(p,regPhoneState.reason||'Ce numéro ne peut pas être utilisé.');ok=false;
+ }
  if(!$('#rTerms').checked){toast('Veuillez accepter les conditions d\u2019utilisation.','err');ok=false}
  return ok;}
-async function doRegister(){setErr($('#rRef'),'');if(!validReg())return;
- const email=$('#rEmail').value.trim().toLowerCase(),phone=$('#rPhone').value.trim(),ref=$('#rRef').value.trim().toUpperCase()||null,users=getUsers(),norm=x=>x.replace(/\s/g,'');
- if(users[email]){toast('Un compte existe déjà avec cet e-mail.','err');return}
- if(Object.values(users).some(u=>norm(u.phone)===norm(phone))){toast('Ce numéro est déjà utilisé.','err');return}
- const parent=ref&&Object.values(users).find(u=>loadData(u.email)?.refs.code===ref);
- if(ref&&!parent){setErr($('#rRef'),'Code de parrainage introuvable');return}
- const name=$('#rName').value.trim();
- users[email]={name,phone,email,hash:await sha($('#rPass').value),created:Date.now()};saveUsers(users);
- curEmail=email;S=newState({name,email,phone,avatar:null},ref);
- if(parent){const d=loadData(parent.email);d.refs.invited.push({name:name.split(' ')[0],email,ts:Date.now(),active:false});localStorage.setItem('flux.data.'+parent.email,JSON.stringify(d))}
- setSession({email,ts:Date.now()},true);save();seclog('Création de compte');
- notify('system','Bienvenue sur FLUX ⚡','Votre compte a été créé. Activez-le pour débloquer le minage et les retraits.');
- enterApp(true);}
-async function doLogin(){const id=$('#lId').value.trim().toLowerCase(),pw=$('#lPass').value,norm=x=>x.replace(/\s/g,'');
- const users=getUsers();const u=users[id]||Object.values(users).find(x=>norm(x.phone)===norm(id));
- if(!u||u.hash!==await sha(pw)){toast('Identifiants incorrects.','err');return}
- curEmail=u.email;S=loadData(u.email)||newState({name:u.name,email:u.email,phone:u.phone,avatar:null});
- setSession({email:u.email,ts:Date.now()},$('#lRemember').checked);save();seclog('Connexion');
- notify('security','Nouvelle connexion','Connexion détectée sur '+deviceName()+'.');
- enterApp(false);}
-function doForgot(){const em=$('#fEmail').value.trim().toLowerCase(),ph=$('#fPhone').value.replace(/\s/g,''),u=getUsers()[em];
- if(!u||u.phone.replace(/\s/g,'')!==ph){toast('Aucun compte ne correspond à ces informations.','err');return}
- regCtx={email:em};showAuth('aReset');}
+async function doRegister(){setErr($('#rRef'),'');
+ const rawPhone=$('#rPhone').value.trim();
+ if(rawPhone&&(!regPhoneState||regPhoneState.raw!==rawPhone)){await checkRegPhone(true);}
+ if(!validReg())return;
+ const email=$('#rEmail').value.trim().toLowerCase(),phone=rawPhone,ref=$('#rRef').value.trim().toUpperCase()||null,name=$('#rName').value.trim();
+ try{
+  const passHash=await sha($('#rPass').value);const df=getDeviceFingerprint();
+  const res=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,phone,email,passHash,ref,device:df.name,deviceId:df.id,deviceMeta:df})});
+  setToken(res.token,true);applyState(res.state);enterApp(true);
+ }catch(err){
+  if(/parrainage/i.test(err.message))setErr($('#rRef'),err.message);
+  else if(/numéro|téléphone|existe déjà|fictif|indicatif/i.test(err.message)){setErr($('#rPhone'),err.message);toast(err.message,'err');}
+  else toast(err.message,'err');
+ }
+}
+async function doLogin(){
+ const id=$('#lId').value.trim().toLowerCase(),pw=$('#lPass').value;
+ try{
+  const passHash=await sha(pw);const df=getDeviceFingerprint();
+  const res=await api('/api/auth/login',{method:'POST',body:JSON.stringify({id,passHash,device:df.name,deviceId:df.id,deviceMeta:df})});
+  setToken(res.token,$('#lRemember').checked);applyState(res.state);enterApp(false);
+ }catch(err){toast(err.message,'err');}
+}
+async function doForgot(){
+ const email=$('#fEmail').value.trim().toLowerCase(),phone=$('#fPhone').value.trim();
+ try{
+  const r=await api('/api/auth/forgot',{method:'POST',body:JSON.stringify({email,phone})});
+  regCtx={email,phone};
+  if($('#xOtp'))$('#xOtp').value='';
+  if($('#xOtpInfo'))$('#xOtpInfo').textContent=r.message||'Saisissez le code OTP à 6 chiffres envoyé à votre e-mail.';
+  toast(r.message||'Code OTP envoyé ✅','ok',5000);
+  showAuth('aReset');
+ }catch(err){toast(err.message,'err');}
+}
 async function doReset(){
+ const otp=($('#xOtp')?.value||'').trim();
+ if(!/^\d{6}$/.test(otp))return toast('Saisissez le code OTP à 6 chiffres.','err');
  if($('#xPass').value.length<8)return toast('Mot de passe trop court (8 caractères minimum).','err');
  if($('#xPass').value!==$('#xPass2').value)return toast('Confirmation différente.','err');
- const users=getUsers();users[regCtx.email].hash=await sha($('#xPass').value);saveUsers(users);
- toast('Mot de passe réinitialisé ✅','ok');regCtx=null;showAuth('aLogin');}
+ try{
+  const passHash=await sha($('#xPass').value);const df=getDeviceFingerprint();
+  await api('/api/auth/reset',{method:'POST',body:JSON.stringify({email:regCtx.email,phone:regCtx.phone,otp,passHash,device:df.name,deviceId:df.id})});
+  toast('Mot de passe réinitialisé ✅','ok');regCtx=null;showAuth('aLogin');
+ }catch(err){toast(err.message,'err');}
+}
 $('#rPass').addEventListener('input',e=>{const v=e.target.value;let s=0;
  if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
  $('#pwBar').className='pwbar'+(s?' s'+s:'');});
-function legal(k){const c={cgu:['Conditions d\u2019utilisation','FLUX est une application de minage par parrainage et de portefeuille numérique. Le FLX est une unité interne à FLUX (1 FLX = 200 F CFA). Aucun retrait n\u2019est autorisé avant 4 filleuls actifs (L1 : 10 000 F/sem), puis les plafonds hebdomadaires évoluent à 12, 30, 80 et 200 filleuls actifs (illimité).'],
- priv:['Politique de confidentialité','Vos données (profil, historique, préférences) sont stockées localement sur cet appareil, dans votre navigateur. Seules les informations nécessaires au fonctionnement du service sont enregistrées. Vous pouvez modifier votre profil à tout moment et effacer les données de FLUX depuis les réglages de votre navigateur.']}[k];
+function legal(k){const c={cgu:['Conditions d\u2019utilisation','FLUX est une application de minage par parrainage et de portefeuille numérique. Le FLX est une unité interne à FLUX (15 FLX = 1 F CFA). Aucun retrait n\u2019est autorisé avant 4 filleuls actifs (L1 : 10 000 F/sem), puis les plafonds hebdomadaires évoluent à 12, 30, 80 et 200 filleuls actifs (illimité). Les retraits sont validés par l\u2019administrateur sous 24 h à 48 h maximum avant crédit Mobile Money.'],
+ priv:['Politique de confidentialité','Vos données de compte (profil, historique, parrainages et demandes de retrait) sont gérées sur la base de données centralisée de FLUX pour garantir l\u2019intégrité des transactions. Vous pouvez modifier votre profil à tout moment.']}[k];
  openModal(`<h3 class="h2" style="margin-bottom:10px">${c[0]}</h3><p class="sub" style="line-height:1.7">${c[1]}</p><button class="btn btn-ghost btn-block" style="margin-top:18px" onclick="closeModal()">Fermer</button>`);}
 
 /* ================= Entrée app ================= */
 function enterApp(first){$('#auth').classList.add('hidden');$('#app').classList.add('on');
- Object.assign(S.settings,CONFIG);catchupMining();settleDue();netState();applyTheme();
+ catchupMining();netState();applyTheme();
  renderAvatar();badge();go('home');
  if(first)toast('Compte créé — bienvenue sur FLUX ⚡','ok');
  buildTicker();}
@@ -1478,49 +1609,74 @@ function renderAvatar(){const b=$('#avatarBtn'),p=$('#pAvatar');
  const ini=S.profile.name.split(' ').filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase();
  const inner=S.profile.avatar?`<img src="${S.profile.avatar}" alt="">`:esc(ini);
  b.innerHTML=inner;p.innerHTML=inner;}
+async function syncMe(silent=true){
+ if(!S||!getToken()||!navigator.onLine)return;
+ try{
+  const prevM=S.mining;
+  const r=await api('/api/me');
+  const srv=r.state;
+  if(prevM&&prevM.running){srv.mining={...srv.mining,...prevM,sessions:srv.mining.sessions};}
+  applyState(srv);
+  if(curView==='home')renderHome();
+  else if(curView==='wallet')renderWallet();
+  else if(curView==='withdraw')renderWithdraw();
+  else if(curView==='activity')renderActivity();
+  else if(curView==='levels')renderLevels();
+  else if(curView==='referral')renderReferral();
+  else if(curView==='notifications')renderNotifs();
+  else if(curView==='profile')renderProfile();
+ }catch(e){if(!silent)toast(e.message,'err');}
+}
 
 /* ================= MINAGE ================= */
-const K_RATE=0.00022, AVG_RATE=52;
-const flxH=()=>S.mining.rate*K_RATE*3600*miningMult();
-function startMining(){if(!requireOnline())return;if(!requireActive())return;
+const AVG_RATE=52;
+const kRate=()=>Number(S?.settings?.kRate||CONFIG.kRate);
+const flxH=()=>S.mining.rate*kRate()*3600*miningMult();
+async function startMining(){if(!requireOnline())return;if(!requireActive())return;
  const m=S.mining;if(m.running)return;
- m.running=true;m.paused=false;m.startTs=Date.now();m.lastTick=Date.now();m.elapsedMs=0;m.sessionEarn=0;m.samples=[];m.rate=46+Math.random()*8;
- m.log=[{t:Date.now(),txt:'⛏ Session initialisée · durée '+fmtDur(m.duration)}];
- save();renderMining();toast('Session de minage démarrée ⚡','ok');}
+ const maxPerDay=Number(S?.settings?.maxSessionsPerDay||CONFIG.maxSessionsPerDay);
+ if((S.sessionsToday||0)>=maxPerDay)return toast(`Limite atteinte : ${maxPerDay} session par jour. Revenez demain.`,'err');
+ try{
+  const r=await api('/api/mining/start',{method:'POST',body:JSON.stringify({duration:m.duration})});
+  applyState(r.state);renderMining();toast('Session de minage démarrée ⚡','ok');
+ }catch(err){toast(err.message,'err');}
+}
 function pauseToggle(){const m=S.mining;if(!m.running)return;
- m.paused=!m.paused;if(!m.paused)m.lastTick=Date.now();save();renderMining();}
+ const nextPaused=!m.paused;m.paused=nextPaused;if(!m.paused)m.lastTick=Date.now();save();renderMining();
+ api('/api/mining/sync',{method:'POST',body:JSON.stringify({paused:nextPaused})}).then(r=>{if(r&&r.state)applyState(r.state);renderMining();}).catch(()=>{});}
 async function stopMining(){const m=S.mining;
- if(!await confirmModal({title:'Arrêter la session ?',body:'La session sera clôturée et '+fmtFLX(m.sessionEarn)+' seront crédités.',ok:'Arrêter',danger:true}))return;
+ if(!await confirmModal({title:'Arrêter la session ?',body:'La session sera clôturée et les FLX calculés par le serveur seront crédités.',ok:'Arrêter',danger:true}))return;
  finishSession(true);}
-function finishSession(early){const m=S.mining;const earned=+m.sessionEarn.toFixed(4);
- if(earned>0){
-  S.mining.sessions.unshift({ts:Date.now(),dur:Math.round(m.elapsedMs/1000),earned,avg:m.rate});
-  const tx=mkTx('mining',earned,'reglement','Session de minage'+(early?' (arrêt anticipé)':''));tx.settleAt=Date.now()+15000;
-  S.txs.unshift(tx);S.balances.pending=r4(S.balances.pending+earned);S.totalMined=r4(S.totalMined+earned);
-  notify('payment','Session créditée ⛏',fmtFLX(earned)+' ajoutés au solde en attente (règlement automatique).');
- }
- Object.assign(m,{running:false,paused:false,elapsedMs:0,sessionEarn:0,samples:[],rate:0});
- save();renderMining();renderHome();}
+async function finishSession(early){const m=S.mining;const nextDur=m.duration||3600;
+ Object.assign(m,{running:false,paused:false,elapsedMs:0,sessionEarn:0,samples:[],rate:Number(S?.settings?.avgRate||AVG_RATE)});
+ save();
+ try{
+  const r=await api('/api/mining/finish',{method:'POST',body:JSON.stringify({early:!!early,nextDuration:nextDur})});
+  applyState(r.state);
+ }catch(err){toast(err.message,'err');}
+ renderMining();renderHome();}
 function catchupMining(){const m=S.mining;if(!m||!m.running||m.paused)return;
+ const srvRate=Number(m.rate||S?.settings?.avgRate||AVG_RATE);
  const dt=Math.min((Date.now()-m.lastTick)/1000,Math.max(0,m.duration-m.elapsedMs/1000));if(dt<=1)return;
  m.elapsedMs=Math.min(m.duration*1000,m.elapsedMs+dt*1000);
- m.sessionEarn+=AVG_RATE*dt*K_RATE*miningMult();m.lastTick=Date.now();
+ m.sessionEarn+=srvRate*dt*kRate()*miningMult();m.lastTick=Date.now();
  if(m.elapsedMs>=m.duration*1000)finishSession(false);save();}
-function settleDue(){if(!S)return;let hit=false;
- S.txs.forEach(tx=>{if(tx.status==='reglement'&&tx.settleAt&&tx.settleAt<=Date.now()){tx.status='complété';S.balances.pending=Math.max(0,r4(S.balances.pending-tx.amount));S.balances.avail=r4(S.balances.avail+tx.amount);hit=true}});
- if(hit){save();if(curView==='home')renderHome();if(curView==='wallet')renderWallet();}}
+function settleDue(){if(!S)return;
+ const hasDue=S.txs.some(tx=>tx.status==='reglement'&&tx.settleAt&&tx.settleAt<=Date.now());
+ if(hasDue)syncMe(true);}
 function miningTick(){if(!S||!S.mining.running||S.mining.paused)return;
  const m=S.mining,now=Date.now(),dt=Math.min((now-m.lastTick)/1000,Math.max(0,m.duration-m.elapsedMs/1000));m.lastTick=now;m.elapsedMs+=dt*1000;
- m.rate=Math.min(92,Math.max(24,m.rate+(Math.random()-.48)*7));
- m.sessionEarn+=m.rate*dt*K_RATE*miningMult();
- m.samples.push(m.rate);if(m.samples.length>70)m.samples.shift();
+ const srvRate=Number(S?.settings?.avgRate||AVG_RATE);
+ m.rate=srvRate;
+ m.sessionEarn=+(srvRate*(m.elapsedMs/1000)*kRate()*miningMult()).toFixed(4);
+ m.samples.push(srvRate);if(m.samples.length>70)m.samples.shift();
  if(m.log.length===0||now-(m.log[m.log.length-1].t)>5000){
   m.log.push({t:now,txt:'Cycle validé · '+fmtFLX(flxH())+'/h · session '+fmtFLX(m.sessionEarn)});
   if(m.log.length>28)m.log.shift();}
  if(m.elapsedMs>=m.duration*1000){finishSession(false);return}
  save();
  if(curView==='mining')paintMining();else paintMini();}
-setInterval(miningTick,1000);setInterval(settleDue,8000);
+setInterval(miningTick,1000);setInterval(settleDue,8000);setInterval(()=>{if(S&&!document.hidden)syncMe(true)},15000);
 
 function paintRing(fg,p,C){fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C*(1-Math.max(0,Math.min(1,p)))}
 function paintMining(){const m=S.mining,C=2*Math.PI*86,p=m.duration?m.elapsedMs/(m.duration*1000):0;
@@ -1532,7 +1688,12 @@ function paintMining(){const m=S.mining,C=2*Math.PI*86,p=m.duration?m.elapsedMs/
  $('#mStatEarn').textContent=fmtFLX(m.sessionEarn);
  $('#mStatTotal').textContent=fmtFLX(S.totalMined);
  $('#mStatCount').textContent=S.mining.sessions.length;
+ const maxPerDay=Number(S?.settings?.maxSessionsPerDay||CONFIG.maxSessionsPerDay);
+ const doneToday=(S.sessionsToday||0)>=maxPerDay&&!m.running;
  $('#mStart').classList.toggle('hidden',m.running);
+ $('#mStart').disabled=doneToday;
+ $('#mStart').innerHTML=doneToday?`<svg class="ic"><use href="#i-check"/></svg>Session du jour effectuée`:`<svg class="ic"><use href="#i-play"/></svg>Démarrer`;
+ if($('#mDailyNote'))$('#mDailyNote').textContent=doneToday?`Limite atteinte (${S.sessionsToday}/${maxPerDay} session aujourd'hui) — revenez demain.`:`Limite : ${maxPerDay} session par jour (${S.sessionsToday||0}/${maxPerDay} utilisée).`;
  $('#mPause').classList.toggle('hidden',!m.running);
  $('#mStop').classList.toggle('hidden',!m.running);
  $('#mPause').innerHTML=`<svg class="ic"><use href="#${m.paused?'i-play':'i-pause'}"/></svg>${m.paused?'Reprendre':'Pause'}`;
@@ -1564,7 +1725,7 @@ function renderMining(){paintMining();
 /* ================= ACCUEIL ================= */
 function renderLockCard(el,onReferral=false){
  if(!el||!S)return;
- const act=activeRefs(),cur=curLevel(),next=nextLockTier();
+ const act=activeRefs(),cur=curLevel(),next=nextLockTier(),lv=getLevels();
  if(!next){el.classList.add('hidden');el.innerHTML='';return;}
  el.classList.remove('hidden');el.dataset.tier=next.tier;
  const prevMin=cur.minRefs||0,span=Math.max(1,next.minRefs-prevMin);
@@ -1578,7 +1739,7 @@ function renderLockCard(el,onReferral=false){
  const desc=locked
   ?`Aucun retrait avant 4 activations. Parrainez encore <b>${rem}</b> filleul${rem>1?'s':''} actif${rem>1?'s':''} pour débloquer les retraits (${next.id} · ${nextPlaf}).`
   :`Verrou précédent levé ! Parrainez encore <b>${rem}</b> filleul${rem>1?'s':''} actif${rem>1?'s':''} pour débloquer le palier ${next.id} (${nextPlaf}).`;
- const stepsHtml=LEVELS.map(l=>{
+ const stepsHtml=lv.map(l=>{
   const done=act>=l.minRefs,isCur=l.id===next.id;
   return `<span class="lk-step ${done?'done':isCur?'cur':''}">${done?'✓ ':''}${l.id} · ${l.minRefs}</span>`;
  }).join('');
@@ -1619,21 +1780,35 @@ function renderLockCard(el,onReferral=false){
    </div>
   </div>`;
 }
-function buildTicker(){const L=curLevel(),ceilTxt=L.ceil===0?'Verrouillé (4 filleuls)':Number.isFinite(L.ceilFca)?`${fmtF(L.ceilFca)}/sem (${L.id})`:`Illimité (${L.id})`,items=[`1 FLX ≈ <b>${FLX_FCA} F CFA</b>`,`Retraits ${L.id} : <b>${ceilTxt}</b>`,`Verrou retrait : <b>4 filleuls actifs</b>`,`Retrait minimum : <b>${S?.settings.minWithdraw||10} FLX</b>`,`Activation : <b>${fmtF(S?.settings.activationFee||5000)} CFA</b>`,`Sessions terminées : <b>${S?S.mining.sessions.length:0}</b>`];
+function buildTicker(){const L=curLevel(),ceilTxt=L.ceil===0?'Verrouillé (4 filleuls)':Number.isFinite(L.ceilFca)?`${fmtF(L.ceilFca)}/sem (${L.id})`:`Illimité (${L.id})`,items=[`<b>${flxPerFca()} FLX = 1 F CFA</b>`,`Retraits ${L.id} : <b>${ceilTxt}</b>`,`Verrou retrait : <b>4 filleuls actifs</b>`,`Validation retraits : <b>24h–48h admin</b>`,`Activation : <b>${fmtF(S?.settings.activationFee||5000)} CFA</b>`,`Minage : <b>1 session / jour</b>`];
  const html=items.map(i=>`<span>◈ ${i}</span>`).join('');$('#tickerA').innerHTML=html+html;}
 function countUp(el,to,fmt){const from=parseFloat(el.dataset.v||0),t0=performance.now(),id=el._cu=(el._cu||0)+1;
  function step(t){if(el._cu!==id)return;const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3),v=from+(to-from)*e;
   el.textContent=fmt(v);if(p<1)requestAnimationFrame(step);else el.dataset.v=to}
  requestAnimationFrame(step);}
 function renderHome(){const tot=S.balances.avail+S.balances.pending;
- countUp($('#hTotal'),tot,v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2}));
- $('#hTotalFca').textContent='≈ '+fmtF(tot*FLX_FCA)+' CFA';
+ countUp($('#hTotal'),tot,v=>Math.round(v).toLocaleString('fr-FR'));
+ $('#hTotalFca').textContent='≈ '+fmtF(toFca(tot))+' CFA';
  $('#hAvail').textContent=fmtFLX(S.balances.avail);$('#hPend').textContent=fmtFLX(S.balances.pending);
  const L=curLevel();$('#hLvl').textContent=L.id+' · '+L.name;
  $('#hStatus').textContent=S.activated?'Compte activé':'À activer';
  $('#hStatus').className='chip '+(S.activated?'acc':'warn');
  $('#hActivation').classList.toggle('hidden',S.activated);
  $('#actFeeTxt').textContent=fmtF(S.settings.activationFee)+' CFA';
+ const pendAct=(S.paymentOrders||[]).find(o=>o.kind==='activation'&&['pending','awaiting_admin'].includes(o.status));
+ const pBox=$('#actPendingBox');
+ if(pBox){
+  if(!S.activated&&pendAct){
+   pBox.classList.remove('hidden');
+   pBox.innerHTML=`⏳ <b>Paiement ${esc(pendAct.id)} en cours de vérification</b> (${esc(pendAct.provider)} · Réf : <span class="num">${esc(pendAct.clientTxRef||pendAct.externalRef||'—')}</span>). <button class="alink" type="button" id="chkPendAct">Actualiser statut</button>`;
+   $('#chkPendAct')?.addEventListener('click',async()=>{try{const r=await api(`/api/payments/${pendAct.id}/check`,{method:'POST',body:'{}'});applyState(r.state);renderHome();toast(r.status==='paid'?'Compte activé ✅':'Toujours en attente de validation','info');}catch(err){toast(err.message,'err');}});
+  }else pBox.classList.add('hidden');
+ }
+ const actProvsEl=$('#homeActProvs');
+ if(actProvsEl&&window.fluxProvLogo){
+  const actShowcase=[['orange_money','Orange Money'],['mtn_momo','MTN MoMo'],['moov_money','Moov Money'],['wave','Wave'],['mixx_yas','Mixx by Yas'],['coris_money','Coris Money'],['visa','Visa'],['mastercard','Mastercard'],['celtiis','Celtiis'],['airtel_money','Airtel Money'],['free_money','Free Money'],['b_mo','B-MO']];
+  actProvsEl.innerHTML=actShowcase.map(([id,lbl])=>`<span class="ac-logo-pill">${fluxProvLogo(id,18)}<span>${lbl}</span></span>`).join('');
+ }
  renderLockCard($('#hRefLock'));
  syncInstallUI();
  buildTicker();
@@ -1642,30 +1817,66 @@ function renderHome(){const tot=S.balances.avail+S.balances.pending;
 }
 function nIcon(t){return{mining:['','i-mine'],payment:['','i-wallet'],security:['warn','i-shield'],system:['info','i-info']}[t]||['info','i-info']}
 
-function creditReferrer(){const code=S.settings.referredBy;if(!code)return;
- const par=Object.values(getUsers()).find(u=>loadData(u.email)?.refs.code===code);if(!par)return;
- const d=loadData(par.email),i=d.refs.invited.find(x=>x.email===curEmail);if(!i||i.active)return;
- i.active=true;d.balances.avail=r4(d.balances.avail+CONFIG.refBonus);
- d.txs.unshift(mkTx('referral',CONFIG.refBonus,'complété','Bonus filleul — '+i.name));
- d.notifs.unshift({id:uid('N'),type:'payment',title:'Bonus de parrainage 🎁',body:i.name+' a activé son compte : +'+fmtFLX(CONFIG.refBonus)+' ('+fmtF(CONFIG.refBonus*FLX_FCA)+').',ts:Date.now(),read:false});
- const actCnt=d.refs.invited.filter(x=>x.active).length;
- const unlocked=LEVELS.find(l=>l.minRefs===actCnt);
- if(unlocked){
-  const plaf=Number.isFinite(unlocked.ceilFca)?fmtF(unlocked.ceilFca)+'/sem':'Illimité';
-  d.notifs.unshift({id:uid('N'),type:'system',title:`Palier ${unlocked.id} débloqué 🔓`,body:`Vous avez atteint ${actCnt} filleuls actifs ! Plafond de retrait : ${plaf}.`,ts:Date.now(),read:false});
- }
- localStorage.setItem('flux.data.'+par.email,JSON.stringify(d));}
-/* Activation */
+function openProviderPicker(selectedName, onSelect){
+ let cat='all', q='';
+ const paint=()=>{
+  const list=ALL_PROVIDERS.filter(p=>(cat==='all'||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.sub.toLowerCase().includes(q)));
+  $('#pkList').innerHTML=list.map(p=>`
+   <button type="button" class="prov ${p.name===selectedName?'on':''}" data-pick="${esc(p.name)}">
+    <span class="pp-logo">${window.fluxProvLogo?fluxProvLogo(p.id,30):p.badge}</span>
+    <span style="min-width:0;flex:1"><b style="display:block;font-size:13px">${esc(p.name)}</b><span class="sub" style="display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.sub)} · FeexPay ${String(p.fee).replace('.',',')} %</span></span>
+   </button>`).join('')||'<p class="sub">Aucun moyen trouvé.</p>';
+ };
+ openModal(`
+  <h3 class="h2" style="margin-bottom:10px">Choisir un moyen de paiement</h3>
+  <input class="in" id="pkSearch" placeholder="Rechercher Orange, Wave, Mixx, Coris, Visa…" style="margin-bottom:10px">
+  <div class="filters" id="pkCats" style="margin-bottom:10px">
+   <button type="button" class="fchip on" data-c="all">Tous (11)</button>
+   <button type="button" class="fchip" data-c="momo">Mobile Money (10)</button>
+   <button type="button" class="fchip" data-c="card">Visa / Mastercard</button>
+  </div>
+  <div class="provs" id="pkList" style="max-height:46vh;overflow-y:auto"></div>
+  <button type="button" class="btn btn-ghost btn-block" style="margin-top:14px" onclick="closeModal()">Fermer</button>
+ `);
+ paint();
+ $('#pkSearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();paint();});
+ $('#pkCats').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;cat=b.dataset.c;$$('#pkCats .fchip').forEach(x=>x.classList.toggle('on',x===b));paint();});
+ $('#pkList').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;closeModal();onSelect(b.dataset.pick);});
+}
+
+/* Activation réelle (FeexPay API ou preuve Mobile Money / Carte validée admin) */
 $('#actBtn').addEventListener('click',()=>{if(!requireOnline())return;
- const fee=S.settings.activationFee;
- openModal(`<h3 class="h2" style="margin-bottom:6px">Activation du compte</h3>
- <p class="sub" style="margin-bottom:16px">Frais : <b class="num">${fmtF(fee)} CFA</b> — paiement par Mobile Money.</p>
- <div class="provs" id="actProvs">${Object.keys(PROV_COLORS).map((p,i)=>`<button type="button" class="prov ${i?'':'on'}" data-p="${p}"><span class="pd" style="background:${PROV_COLORS[p]}">${p[0]}</span>${p}</button>`).join('')}</div>
- <button class="btn btn-acc btn-block" id="actGo" style="margin-top:14px">Payer ${fmtF(fee)} CFA</button>`);
- $('#actProvs').addEventListener('click',e=>{const b=e.target.closest('.prov');if(!b)return;$$('#actProvs .prov').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
- $('#actGo').onclick=()=>{closeModal();toast('Vérification du paiement en cours…','info');
-  setTimeout(()=>{if(!S||S.activated)return;S.activated=true;const tx=mkTx('fee',0,'complété','Frais d\u2019activation ('+fmtF(fee)+' CFA)');tx.fca=fee;S.txs.unshift(tx);
-   notify('payment','Compte activé ✅','Votre compte est activé. Parrainez 4 filleuls actifs pour débloquer les retraits (L1).');seclog('Activation du compte');creditReferrer();save();renderHome();toast('Compte activé 🎉','ok');},1800);};});
+ const fee=S.settings.activationFee;let prov='Orange Money';const fxLive=!!S.settings.feexpayConfigured;
+ const openActModal=()=>{
+  const p=getProv(prov),fxFeePct=p.cat==='card'?(S.settings.feexpayCardUemoaPct||3.5):(S.settings.feexpayPayinFeePct||1.5);
+  const provTiles=ALL_PROVIDERS.map(x=>`
+   <button type="button" class="prov ${x.name===prov?'on':''}" data-act-prov="${esc(x.name)}">
+    <span class="pp-logo">${window.fluxProvLogo?fluxProvLogo(x.id,26):x.badge}</span>
+    <span style="min-width:0;flex:1"><b style="display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.name)}</b><span class="sub" style="display:block;font-size:10.5px">${x.cat==='card'?'Carte · '+String(S.settings.feexpayCardUemoaPct||3.5).replace('.',',')+' %':'Mobile · '+String(S.settings.feexpayPayinFeePct||1.5).replace('.',',')+' %'}</span></span>
+   </button>`).join('');
+  openModal(`<h3 class="h2" style="margin-bottom:6px">Activation du compte</h3>
+  <p class="sub" style="margin-bottom:12px">Frais d'activation : <b class="num">${fmtF(fee)} CFA</b> · passerelle FeexPay (${String(fxFeePct).replace('.',',')} %).</p>
+  <div class="field"><label>Choisissez votre moyen de paiement (11 disponibles)</label>
+   <div class="act-provs-grid" id="actProvsGrid">${provTiles}</div>
+  </div>
+  <div class="field"><label>${p.cat==='card'?'Téléphone ou e-mail du titulaire ('+esc(p.name)+')':'Numéro payeur ('+esc(p.name)+')'}</label><input class="in" id="actPhone" value="${esc(S.profile.phone||'')}" placeholder="${esc(p.ph)}"></div>
+  ${fxLive?'':`<div class="field"><label>Référence de transaction (${esc(p.name)} / Reçu)</label><input class="in num" id="actTxRef" placeholder="Ex: MP261212.1540.B12"><span class="sub">Effectuez le paiement de ${fmtF(fee)} CFA via ${esc(p.name)} puis saisissez l'ID de transaction pour validation administrateur.</span></div>`}
+  <button class="btn btn-acc btn-block" id="actGo" style="margin-top:8px">${fxLive?'Payer via FeexPay ('+esc(p.name)+')':'Envoyer pour validation ('+fmtF(fee)+')'}</button>`);
+  $('#actProvsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-act-prov]');if(!b)return;prov=b.dataset.actProv;openActModal();});
+  $('#actGo').onclick=async()=>{
+   const phone=$('#actPhone').value.trim(), txRef=$('#actTxRef')?$('#actTxRef').value.trim():'';
+   if(!fxLive&&txRef.length<4)return toast('Saisissez la référence exacte de votre transaction.','err');
+   closeModal();toast('Initialisation du paiement…','info');
+   try{
+    const r=await api('/api/payments/activate',{method:'POST',body:JSON.stringify({provider:prov,phone,txRef})});
+    applyState(r.state);renderHome();
+    if(r.paymentUrl)window.open(r.paymentUrl,'_blank','noopener');
+    toast(r.order?.status==='paid'?'Compte activé 🎉':'Paiement soumis pour validation ✅','ok');
+   }catch(err){toast(err.message,'err');}
+  };
+ };
+ openActModal();
+});
 
 /* ================= PORTEFEUILLE ================= */
 let wType='all',wPeriod='all';
@@ -1675,7 +1886,7 @@ function txRow(tx){const m=TX_META[tx.type]||['Opération',''];const pos=tx.amou
  <span class="lmain"><b>${m[0]}</b><span class="num">${tx.id} · ${fmtD(tx.ts)}</span></span>
  <span class="lamt"><b class="${pos?'plus':'minus'}">${amt}</b><span class="chip ${tx.status==='complété'?'acc':tx.status==='échoué'?'err':'warn'}">${ST_LBL[tx.status]||tx.status}</span></span></div>`;}
 function renderWallet(){const tot=S.balances.avail+S.balances.pending;
- countUp($('#wTotal'),tot,v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2}));$('#wTotalFca').textContent='≈ '+fmtF(tot*FLX_FCA)+' CFA';$('#vcName').textContent=(S.profile&&S.profile.name)||'—';$('#wAvail').textContent=fmtFLX(S.balances.avail);$('#wPend').textContent=fmtFLX(S.balances.pending);
+ countUp($('#wTotal'),tot,v=>Math.round(v).toLocaleString('fr-FR'));$('#wTotalFca').textContent='≈ '+fmtF(toFca(tot))+' CFA';$('#vcName').textContent=(S.profile&&S.profile.name)||'—';$('#wAvail').textContent=fmtFLX(S.balances.avail);$('#wPend').textContent=fmtFLX(S.balances.pending);
  const now=Date.now();let list=S.txs.filter(tx=>{
   if(wType!=='all'&&tx.type!==wType)return false;
   if(wPeriod==='today')return new Date(tx.ts).toDateString()===new Date().toDateString();
@@ -1705,68 +1916,133 @@ $('#wTypes').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(
 document.addEventListener('click',e=>{const r=e.target.closest('[data-txid]');if(!r)return;
  const tx=S.txs.find(x=>x.id===r.dataset.txid);if(!tx)return;
  openModal(`<h3 class="h2" style="margin-bottom:14px">Détail de l'opération</h3>
- ${[['Identifiant',tx.id],['Référence','REF-'+tx.id.slice(-6)],['Date',fmtD(tx.ts)],['Type',(TX_META[tx.type]||[''])[0]],['Montant',(tx.amount>=0?'+':'−')+fmtFLX(Math.abs(tx.amount))],['Valeur',(tx.fca?fmtF(tx.fca)+' CFA':fmtF(Math.abs(tx.amount)*FLX_FCA)+' CFA')],['Statut',ST_LBL[tx.status]||tx.status],['Note',tx.note||'—']]
+ ${[['Identifiant',tx.id],['Référence','REF-'+tx.id.slice(-6)],['Date',fmtD(tx.ts)],['Type',(TX_META[tx.type]||[''])[0]],['Montant',(tx.amount>=0?'+':'−')+fmtFLX(Math.abs(tx.amount))],['Valeur',(tx.fca?fmtF(tx.fca)+' CFA':fmtF(toFca(Math.abs(tx.amount)))+' CFA')],['Statut',ST_LBL[tx.status]||tx.status],['Note',tx.note||'—']]
  .map(([k,v])=>`<div class="split" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="sub">${k}</span><b class="num" style="font-size:13px">${esc(v)}</b></div>`).join('')}
  <button class="btn btn-ghost btn-block" style="margin-top:18px" onclick="closeModal()">Fermer</button>`);});
 $('#wDeposit').addEventListener('click',()=>{if(!requireOnline())return;
- openModal(`<h3 class="h2" style="margin-bottom:6px">Dépôt Mobile Money</h3><p class="sub" style="margin-bottom:14px">Le montant est converti en FLX (1 FLX = ${FLX_FCA} F).</p>
- <div class="field"><label>Montant (F CFA)</label><input class="in num" id="dpAmt" type="number" placeholder="5000"></div>
- <button class="btn btn-acc btn-block" id="dpGo">Déposer</button>`);
- $('#dpGo').onclick=()=>{const v=+$('#dpAmt').value;if(!(v>=100))return toast('Montant minimum : 100 F.','err');
-  closeModal();toast('Vérification du dépôt…','info');
-  setTimeout(()=>{if(!S)return;const flx=+(v/FLX_FCA).toFixed(4);const tx=mkTx('deposit',flx,'complété','Dépôt '+fmtF(v)+' CFA');tx.fca=v;
-   S.txs.unshift(tx);S.balances.avail=r4(S.balances.avail+flx);notify('payment','Dépôt confirmé ⬇',fmtF(v)+' CFA → '+fmtFLX(flx)+' crédités.');save();
-   renderWallet();toast('Dépôt crédité ✅','ok');},1500);};});
+ let prov='Orange Money';const fxLive=!!S.settings.feexpayConfigured;
+ const openDepModal=()=>{
+  const p=getProv(prov);
+  openModal(`<h3 class="h2" style="margin-bottom:6px">Dépôt Mobile Money / Carte</h3><p class="sub" style="margin-bottom:12px">Taux : ${flxPerFca()} FLX = 1 F CFA · Minimum 500 F.</p>
+  <div class="field"><label>Moyen de paiement</label>
+   <button type="button" class="prov-pick" id="dpPickBtn"><span class="pp-l"><span class="pp-logo">${window.fluxProvLogo?fluxProvLogo(p.id,32):p.badge}</span><span class="pp-meta"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></span></span><span class="chip info">Tout voir (11)</span></button>
+  </div>
+  <div class="field"><label>Montant (F CFA)</label><input class="in num" id="dpAmt" type="number" placeholder="5000"></div>
+  <div class="field"><label>Numéro payeur</label><input class="in" id="dpPhone" value="${esc(S.profile.phone||'')}" placeholder="${esc(p.ph)}"></div>
+  ${fxLive?'':`<div class="field"><label>Référence transaction</label><input class="in num" id="dpTxRef" placeholder="Ex: MP261212.1605.X01"></div>`}
+  <button class="btn btn-acc btn-block" id="dpGo">${fxLive?'Initier dépôt FeexPay':'Soumettre le dépôt'}</button>`);
+  $('#dpPickBtn').onclick=()=>openProviderPicker(prov,chosen=>{prov=chosen;openDepModal();});
+  $('#dpGo').onclick=async()=>{
+   const v=+$('#dpAmt').value, phone=$('#dpPhone').value.trim(), txRef=$('#dpTxRef')?$('#dpTxRef').value.trim():'';
+   if(!(v>=500))return toast('Montant minimum : 500 F CFA.','err');
+   if(!fxLive&&txRef.length<4)return toast('Saisissez la référence exacte de la transaction.','err');
+   closeModal();toast('Enregistrement du dépôt…','info');
+   try{
+    const r=await api('/api/payments/deposit',{method:'POST',body:JSON.stringify({amountFca:v,provider:prov,phone,txRef})});
+    applyState(r.state);renderWallet();
+    if(r.paymentUrl)window.open(r.paymentUrl,'_blank','noopener');
+    toast(r.order?.status==='paid'?'Dépôt crédité ✅':'Dépôt en attente de validation ✅','ok');
+   }catch(err){toast(err.message,'err');}
+  };
+ };
+ openDepModal();
+});
 
 /* ================= RETRAITS ================= */
-const WD_ST=[['pending','En attente'],['verifying','En vérification'],['approved','Approuvé'],['processing','En traitement'],['paid','Payé']];
+const WD_ST=[['pending','En attente admin (24h–48h)'],['approved','Approuvé'],['processing','En traitement'],['paid','Payé']];
 let wdProv='Orange Money';
+const getWdFeexPct=()=>{
+ const p=getProv(wdProv);
+ if(p.cat==='card'){return $('#wdCardZone')?.value==='intl'?Number(S?.settings?.feexpayCardIntlPct||3.9):Number(S?.settings?.feexpayCardUemoaPct||3.5);}
+ return Number(S?.settings?.feexpayMomoPayoutPct||1.5);
+};
+function syncWithdrawProviderUI(){
+ const p=getProv(wdProv);
+ const b=$('#wdProvBadge'),n=$('#wdProvName'),m=$('#wdProvMeta'),st=$('#wdProvStrip');
+ if(b)b.innerHTML=window.fluxProvLogo?fluxProvLogo(p.id,34):p.badge;
+ if(n)n.textContent=p.name;
+ const fxPct=getWdFeexPct();
+ if(m)m.textContent=`${p.cat==='card'?'Carte bancaire':'Mobile Money'} · Frais FeexPay ${String(fxPct).replace('.',',')} %`;
+ if(st){
+  st.innerHTML=ALL_PROVIDERS.map(x=>`<button type="button" class="prov-pill ${x.name===wdProv?'on':''}" data-wd-strip="${esc(x.name)}">${window.fluxProvLogo?fluxProvLogo(x.id,20):''}<span>${esc(x.name)}</span></button>`).join('');
+ }
+ $('#wdPhoneWrap')?.classList.toggle('hidden',p.cat==='card');
+ $('#wdCardWrap')?.classList.toggle('hidden',p.cat!=='card');
+ if($('#wdPhone'))$('#wdPhone').placeholder=p.ph;
+ calcWd();
+}
+$('#wdProvStrip')?.addEventListener('click',e=>{const b=e.target.closest('[data-wd-strip]');if(!b)return;wdProv=b.dataset.wdStrip;syncWithdrawProviderUI();});
 function renderWithdraw(){
  renderLockCard($('#wdRefLock'));
  const act=activeRefs(),L=curLevel(),locked=act<4;
  $('#wdAvail').textContent='Disponible : '+fmtFLX(S.balances.avail);
- $('#wdFeePct').textContent=String(feePct()).replace('.',',');
- $('#wdMinNote').textContent=locked?`Verrouillé : ${act}/4 filleuls actifs requis avant tout retrait`:`Minimum : ${S.settings.minWithdraw} FLX · ${L.id} (${act} filleuls actifs)`;
+ $('#wdMinNote').textContent=locked?`Verrouillé : ${act}/4 filleuls actifs requis avant tout retrait`:`Minimum : ${fmtFLX(S.settings.minWithdraw)} (${fmtF(toFca(S.settings.minWithdraw))} CFA) · ${L.id} (${act} filleuls actifs)`;
  const used=weekUsedFLX();
  if(locked){$('#wdCeil').textContent='Verrouillé (0 / 10 000 F · 4 filleuls)';}
- else if(!Number.isFinite(L.ceil)){$('#wdCeil').textContent=fmtFLX(used)+' ('+fmtF(used*FLX_FCA)+') / Illimité';}
- else{$('#wdCeil').textContent=fmtFLX(used)+' / '+L.ceil+' FLX ('+fmtF(L.ceilFca)+'/sem)';}
- $('#wdSubmit').innerHTML=locked?`<svg class="ic"><use href="#i-lock"/></svg>Verrouillé (${act}/4 filleuls actifs)`:`<svg class="ic"><use href="#i-up"/></svg>Confirmer le retrait`;
- calcWd();
+ else if(!Number.isFinite(L.ceil)){$('#wdCeil').textContent=fmtFLX(used)+' ('+fmtF(toFca(used))+') / Illimité';}
+ else{$('#wdCeil').textContent=fmtFLX(used)+' / '+fmtFLX(L.ceil)+' ('+fmtF(L.ceilFca)+'/sem)';}
+ $('#wdSubmit').innerHTML=locked?`<svg class="ic"><use href="#i-lock"/></svg>Verrouillé (${act}/4 filleuls actifs)`:`<svg class="ic"><use href="#i-up"/></svg>Envoyer la demande`;
+ syncWithdrawProviderUI();
  $('#wdList').innerHTML=S.withdrawals.slice(0,6).map(wdRow).join('')||`<div class="empty"><svg class="ic"><use href="#i-up"/></svg>Aucune demande de retrait.</div>`;}
-function calcWd(){const a=+$('#wdAmount').value||0,f=a*feePct()/100;
- $('#wdAmtShow').textContent=fmtFLX(a);$('#wdFee').textContent='−'+fmtFLX(f);$('#wdNet').textContent=fmtFLX(a-f);}
+function calcWd(){
+ const a=+$('#wdAmount').value||0;
+ const fluxPct=feePct(), fxPct=getWdFeexPct();
+ const fFlux=r4(a*fluxPct/100);
+ const bearer=S?.settings?.feexpayFeeBearer||'user';
+ const fFeex=bearer==='user'?r4(a*fxPct/100):0;
+ const net=Math.max(0,a-fFlux-fFeex);
+ $('#wdFeePct').textContent=String(fluxPct).replace('.',',');
+ if($('#wdFxFeePct'))$('#wdFxFeePct').textContent=bearer==='user'?String(fxPct).replace('.',','):'0 (pris en charge)';
+ $('#wdAmtShow').textContent=fmtFLX(a)+' (≈ '+fmtF(toFca(a))+')';
+ $('#wdFee').textContent='−'+fmtFLX(fFlux);
+ if($('#wdFxFee'))$('#wdFxFee').textContent='−'+fmtFLX(fFeex)+(bearer==='user'?' (≈ '+fmtF(toFca(fFeex))+')':'');
+ $('#wdNet').textContent=fmtFLX(net)+' (≈ '+fmtF(toFca(net))+')';
+}
 $('#wdAmount').addEventListener('input',calcWd);
-$('#wdMax').addEventListener('click',()=>{$('#wdAmount').value=Math.floor(S.balances.avail*100)/100;calcWd()});
-$('#wdProvs').addEventListener('click',e=>{const b=e.target.closest('.prov');if(!b)return;$$('#wdProvs .prov').forEach(x=>x.classList.remove('on'));b.classList.add('on');wdProv=b.dataset.p});
+$('#wdCardZone')?.addEventListener('change',syncWithdrawProviderUI);
+$('#wdMax').addEventListener('click',()=>{$('#wdAmount').value=Math.floor(S.balances.avail);calcWd()});
+$('#wdProvBtn')?.addEventListener('click',()=>openProviderPicker(wdProv,chosen=>{wdProv=chosen;syncWithdrawProviderUI();}));
 $('#wdSubmit').addEventListener('click',async()=>{if(!requireOnline())return;if(!requireActive())return;
  const act=activeRefs(),L=curLevel();
  if(act<4){toast('Aucun retrait avant 4 filleuls actifs ('+act+'/4).','err');go('referral');return}
- const a=Math.round((+$('#wdAmount').value)*100)/100,ph=$('#wdPhone').value.trim();
- if(!(a>=S.settings.minWithdraw))return toast('Montant minimum : '+S.settings.minWithdraw+' FLX.','err');
+ const a=Math.round((+$('#wdAmount').value)*100)/100, p=getProv(wdProv);
+ if(!(a>=S.settings.minWithdraw))return toast('Montant minimum : '+fmtFLX(S.settings.minWithdraw)+' ('+fmtF(toFca(S.settings.minWithdraw))+').','err');
  if(a>S.balances.avail)return toast('Solde disponible insuffisant.','err');
- if(!/^[+\d][\d\s.-]{7,17}$/.test(ph))return toast('Numéro Mobile Money invalide.','err');
  const used=weekUsedFLX();
- if(Number.isFinite(L.ceil)&&used+a>L.ceil)return toast('Plafond hebdomadaire '+L.id+' dépassé ('+fmtF(L.ceilFca)+'/sem · '+L.ceil+' FLX).','err');
- const f=r4(a*feePct()/100);
- if(!await confirmModal({title:'Confirmer le retrait ?',body:`${fmtFLX(a)} (${fmtF(a*FLX_FCA)}) via ${wdProv} · net ${fmtFLX(a-f)}.`,ok:'Confirmer'}))return;
- S.balances.avail=r4(S.balances.avail-a);const wid='WD-'+uid();
- S.withdrawals.unshift({id:wid,ts:Date.now(),amount:a,fee:f,net:a-f,prov:wdProv,phone:ph,status:'pending',hist:['pending']});
- const tx=mkTx('withdraw',-a,'en attente','Retrait '+wdProv+' · '+ph);tx.wd=wid;S.txs.unshift(tx);
- notify('payment','Retrait demandé ⬆',fmtFLX(a)+' via '+wdProv+' — statut : en attente.');save();
- $('#wdAmount').value='';renderWithdraw();toast('Demande enregistrée — en attente de vérification.','ok');});
+ if(Number.isFinite(L.ceil)&&used+a>L.ceil)return toast('Plafond hebdomadaire '+L.id+' dépassé ('+fmtF(L.ceilFca)+'/sem · '+fmtFLX(L.ceil)+').','err');
+
+ const payload={amount:a,provider:wdProv,deviceId:getDeviceFingerprint().id,device:deviceName()};
+ let destLabel='';
+ if(p.cat==='card'){
+  const num=$('#wdCardNum').value.replace(/\D/g,''), holder=$('#wdCardHolder').value.trim(), zone=$('#wdCardZone').value;
+  if(num.length<12)return toast('Numéro de carte Visa / Mastercard invalide.','err');
+  if(holder.length<3)return toast('Nom du titulaire requis.','err');
+  payload.cardNumber=num;payload.holderName=holder;payload.cardZone=zone;
+  destLabel=`${num.slice(0,4)} •••• ${num.slice(-4)} (${holder})`;
+ }else{
+  const ph=$('#wdPhone').value.trim();
+  if(!/^[+\d][\d\s.-]{7,17}$/.test(ph))return toast('Numéro Mobile Money invalide.','err');
+  payload.phone=ph;destLabel=ph;
+ }
+ const fFlux=r4(a*feePct()/100), fxPct=getWdFeexPct(), fFeex=(S?.settings?.feexpayFeeBearer||'user')==='user'?r4(a*fxPct/100):0;
+ const netFca=toFca(Math.max(0,a-fFlux-fFeex));
+ if(!await confirmModal({title:'Envoyer la demande de retrait ?',body:`${fmtFLX(a)} (${fmtF(toFca(a))}) via <b>${esc(wdProv)}</b> (${esc(destLabel)}) · Frais FLUX ${feePct()} % + FeexPay ${fxPct} % · <b>Net ${fmtF(netFca)}</b>. Validation administrateur sous 24 h à 48 h max.`,ok:'Envoyer la demande'}))return;
+ try{
+  const r=await api('/api/withdraw',{method:'POST',body:JSON.stringify(payload)});
+  applyState(r.state);$('#wdAmount').value='';renderWithdraw();toast('Demande envoyée à l\u2019admin (24h à 48h max) ⏳','ok');
+ }catch(err){toast(err.message,'err');}});
 function wdRow(w){const si=WD_ST.findIndex(s=>s[0]===w.status);
  const steps=WD_ST.map((s,i)=>`<span class="step ${['refused','cancelled'].includes(w.status)?'err':i<=si?'done':''}"><i></i></span>`).join('');
+ const lbl=({refused:'Refusé',cancelled:'Annulé'})[w.status]||(WD_ST[si]?WD_ST[si][1]:w.status);
+ const provSvg=window.fluxProvLogo?`<span style="display:inline-flex;vertical-align:middle;margin-right:4px">${fluxProvLogo(w.prov,18)}</span>`:'';
  return `<div class="lrow" style="flex-wrap:wrap"><span class="lbub ${w.status==='paid'?'':'warn'}"><svg class="ic"><use href="#i-up"/></svg></span>
- <span class="lmain"><b class="num">${w.id}</b><span>${fmtD(w.ts)} · ${esc(w.prov)} · ${esc(w.phone)}</span></span>
- <span class="lamt"><b class="minus">−${fmtFLX(w.amount)}</b><span class="chip ${w.status==='paid'?'acc':['refused','cancelled'].includes(w.status)?'err':'warn'}">${({refused:'Refusé',cancelled:'Annulé'})[w.status]||WD_ST[si][1]}</span></span>
+ <span class="lmain"><b class="num">${w.id}</b><span>${fmtD(w.ts)} · ${provSvg}${esc(w.prov)} · ${esc(w.phone)}</span>${w.adminNote?`<span style="color:var(--info)">${esc(w.adminNote)}</span>`:''}</span>
+ <span class="lamt"><b class="minus">−${fmtFLX(w.amount)}</b><span class="chip ${w.status==='paid'?'acc':['refused','cancelled'].includes(w.status)?'err':'warn'}">${lbl}</span></span>
  <div class="steps" style="width:100%">${steps}</div>
  ${w.status==='pending'?`<div style="width:100%;display:flex;gap:8px"><button class="btn btn-danger sm ref" data-wd="${w.id}">Annuler la demande</button></div>`:''}</div>`;}
-document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(!r)return;
- const w=S.withdrawals.find(x=>x.id===r.dataset.wd);if(!w||w.status!=='pending')return;
- w.status='cancelled';S.balances.avail=r4(S.balances.avail+w.amount);
- const tx=S.txs.find(x=>x.wd===w.id);if(tx)tx.status='échoué';
- notify('payment','Retrait annulé',fmtFLX(w.amount)+' remboursés sur votre solde disponible.');save();renderWithdraw();renderActivity();toast('Demande annulée.','ok')});
+document.addEventListener('click',async e=>{const r=e.target.closest('.ref');if(!r)return;
+ try{const res=await api(`/api/withdraw/${r.dataset.wd}/cancel`,{method:'POST',body:'{}'});applyState(res.state);renderWithdraw();renderActivity();toast('Demande annulée.','ok');}
+ catch(err){toast(err.message,'err');}});
 
 /* ================= ACTIVITÉ ================= */
 function renderActivity(){
@@ -1783,16 +2059,16 @@ $('#actTabs').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ================= NIVEAUX ================= */
 function renderLevels(){
- const act=activeRefs(),li=lvlIdx(),L=curLevel(),next=nextLockTier();
+ const act=activeRefs(),li=lvlIdx(),L=curLevel(),next=nextLockTier(),lv=getLevels();
  const prevMin=L.minRefs||0,p=next?Math.min(1,Math.max(0,(act-prevMin)/(next.minRefs-prevMin))):1;
- const plafTxt=L.ceil===0?'Aucun retrait (verrou 4 filleuls)':Number.isFinite(L.ceilFca)?`${fmtF(L.ceilFca)}/sem (${L.ceil} FLX)`:'Illimité';
+ const plafTxt=L.ceil===0?'Aucun retrait (verrou 4 filleuls)':Number.isFinite(L.ceilFca)?`${fmtF(L.ceilFca)}/sem (${fmtFLX(L.ceil)})`:'Illimité';
  $('#lvHero').innerHTML=`<div style="position:relative"><div class="split" style="flex-wrap:wrap;gap:10px">
   <div><span class="lbl">Niveau actuel</span><div class="big-flx" style="font-size:30px;margin-top:6px">${L.id} <span class="unit">${L.name}</span></div></div>
   <span class="chip ${li>=0?'acc':'warn'}"><svg class="ic" style="width:14px;height:14px"><use href="#i-trophy"/></svg>${act} filleul${act>1?'s':''} actif${act>1?'s':''}</span></div>
   <p class="sub" style="margin-top:8px">${L.desc} Plafond : <b style="color:var(--txt)">${plafTxt}</b>.</p>
   ${next?`<div style="margin-top:16px"><div class="split" style="margin-bottom:6px"><span class="sub">Verrou vers ${next.id} · ${next.name} (${Number.isFinite(next.ceilFca)?fmtF(next.ceilFca)+'/sem':'Illimité'})</span><span class="sub num">${act} / ${next.minRefs} filleuls</span></div>
   <div class="progress"><i style="width:${p*100}%"></i></div></div>`:'<p class="chip acc" style="margin-top:14px">Niveau maximum L5 atteint — Retraits illimités 🏆</p>'}</div>`;
- $('#lvList').innerHTML=LEVELS.map((l,i)=>`
+ $('#lvList').innerHTML=lv.map((l,i)=>`
   <div class="card lvcard rv ${i===li?'cur':''}">
    <div class="lvmark" ${l.id==='L5'?'style="border-color:rgba(225,29,72,.45)"':''}>${l.id}</div>
    <div style="flex:1"><div class="split"><b style="font-size:16px">${l.name} · ${l.minRefs} filleuls — ${Number.isFinite(l.ceilFca)?fmtF(l.ceilFca)+'/sem':'illimité'}</b>${i===li?'<span class="chip acc">Actuel</span>':i<li?'<span class="chip acc">✓ Atteint</span>':'<span class="chip">🔒 '+esc(l.cond)+'</span>'}</div>
@@ -1809,7 +2085,7 @@ function renderReferral(){
  $('#rInvited').textContent=r.invited.length;$('#rActive').textContent=act;
  $('#rBonus').textContent=fmtFLX(act*S.settings.refBonus);
  $('#rRate').textContent=r.invited.length?Math.round(act/r.invited.length*100)+' %':'—';
- $('#rBonusTxt').textContent=fmtFLX(S.settings.refBonus);
+ $('#rBonusTxt').textContent=fmtFLX(S.settings.refBonus)+' ('+fmtF(toFca(S.settings.refBonus))+')';
  $('#rList').innerHTML=r.invited.map(i=>`<div class="lrow"><span class="lbub"><svg class="ic"><use href="#i-gift"/></svg></span>
   <span class="lmain"><b>${esc(i.name)}</b><span>${fmtD(i.ts)}</span></span>
   <span class="chip ${i.active?'acc':'warn'}">${i.active?'Actif · +'+fmtFLX(S.settings.refBonus):'En attente'}</span></div>`).join('')
@@ -1826,7 +2102,7 @@ function renderNotifs(){const list=S.notifs.filter(n=>nF==='all'||n.type===nF);
  <span class="lmain"><b>${esc(n.title)}</b><span>${esc(n.body)}</span></span><span class="sub" style="white-space:nowrap">${fmtD(n.ts)}</span></div>`).join('')
  ||'<div class="empty"><svg class="ic"><use href="#i-bell"/></svg>Aucune notification.</div>';}
 $('#nChips').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;$$('#nChips .fchip').forEach(x=>x.classList.remove('on'));b.classList.add('on');nF=b.dataset.n;renderNotifs()});
-$('#nMark').addEventListener('click',()=>{S.notifs.forEach(n=>n.read=true);save();badge();renderNotifs();toast('Notifications marquées comme lues ✅','ok')});
+$('#nMark').addEventListener('click',async()=>{try{const r=await api('/api/notifs/read-all',{method:'POST',body:'{}'});applyState(r.state);renderNotifs();toast('Notifications marquées comme lues ✅','ok')}catch(err){toast(err.message,'err')}});
 $('#nPushBtn').addEventListener('click',async()=>{if(!('Notification' in window))return toast('Navigateur non compatible.','err');
  const p=await Notification.requestPermission();
  if(p==='granted'){sysNotify('FLUX ⚡','Notifications activées.');toast('Push activé 🔔','ok');$('#nPushBtn').textContent='Activé ✓';$('#nPushBtn').disabled=true}
@@ -1838,34 +2114,33 @@ function renderProfile(){$('#pName').textContent=S.profile.name;
  const L=curLevel();
  $('#pBadges').innerHTML=`<span class="chip ${lvlIdx()>=0?'acc':'warn'}">${L.id} · ${L.name}</span>
  <span class="chip ${S.activated?'acc':'warn'}">${S.activated?'Activé':'À activer'}</span>
- <span class="chip info">Membre depuis ${new Date(getUsers()[curEmail]?.created||Date.now()).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</span>`;
+ <span class="chip info">Membre depuis ${new Date(S.profile.created||Date.now()).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</span>`;
  const lg=S.security.filter(x=>x.ev.startsWith('Connexion')||x.ev==='Création de compte').slice(0,5);
  $('#pSessions').innerHTML=lg.map((x,i)=>`<div class="lrow"><span class="lbub ${i?'info':''}"><svg class="ic"><use href="#i-phone"/></svg></span><span class="lmain"><b>${esc(x.dev||'Appareil')}</b><span>${esc(x.ev)} · ${fmtD(x.ts)}</span></span>${i?'':'<span class="chip acc">Récente</span>'}</div>`).join('')||'<p class="sub">Aucune connexion enregistrée.</p>';}
 $('#pAvatar').addEventListener('click',()=>$('#pAvatarFile').click());
 $('#pAvatarFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
- rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=256,k=Math.max(z/im.width,z/im.height);c.width=c.height=z;const x=c.getContext('2d');x.drawImage(im,(z-im.width*k)/2,(z-im.height*k)/2,im.width*k,im.height*k);S.profile.avatar=c.toDataURL('image/jpeg',.82);save();renderAvatar();renderProfile();toast('Photo mise à jour 📸','ok')};im.onerror=()=>toast('Image illisible.','err');im.src=rd.result};rd.readAsDataURL(f);});
+ rd.onload=()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas'),z=256,k=Math.max(z/im.width,z/im.height);c.width=c.height=z;const x=c.getContext('2d');x.drawImage(im,(z-im.width*k)/2,(z-im.height*k)/2,im.width*k,im.height*k);
+  try{const r=await api('/api/profile',{method:'POST',body:JSON.stringify({avatar:c.toDataURL('image/jpeg',.82)})});applyState(r.state);renderAvatar();renderProfile();toast('Photo mise à jour 📸','ok')}catch(err){toast(err.message,'err')}};im.onerror=()=>toast('Image illisible.','err');im.src=rd.result};rd.readAsDataURL(f);});
 $('#pEdit').addEventListener('click',()=>{openModal(`<h3 class="h2" style="margin-bottom:14px">Informations personnelles</h3>
  <div class="field"><label>Nom complet</label><input class="in" id="eName" value="${esc(S.profile.name)}"></div>
  <div class="field"><label>Téléphone</label><input class="in" id="ePhone" value="${esc(S.profile.phone)}"></div>
  <button class="btn btn-acc btn-block" id="eSave">Enregistrer</button>`);
- $('#eSave').onclick=()=>{if($('#eName').value.trim().length<3)return toast('Nom trop court.','err');
-  S.profile.name=$('#eName').value.trim();S.profile.phone=$('#ePhone').value.trim();
-  const u=getUsers();if(u[curEmail]){u[curEmail].name=S.profile.name;u[curEmail].phone=S.profile.phone;saveUsers(u)}
-  save();closeModal();renderProfile();toast('Profil mis à jour ✅','ok');};});
+ $('#eSave').onclick=async()=>{if($('#eName').value.trim().length<3)return toast('Nom trop court.','err');
+  try{const r=await api('/api/profile',{method:'POST',body:JSON.stringify({name:$('#eName').value.trim(),phone:$('#ePhone').value.trim()})});applyState(r.state);closeModal();renderProfile();toast('Profil mis à jour ✅','ok');}catch(err){toast(err.message,'err')}};});
 $('#pPass').addEventListener('click',()=>{openModal(`<h3 class="h2" style="margin-bottom:14px">Changer le mot de passe</h3>
  <div class="field"><label>Actuel</label><input class="in" id="cOld" type="password"></div>
  <div class="field"><label>Nouveau (min. 8)</label><input class="in" id="cNew" type="password"></div>
  <div class="field"><label>Confirmation</label><input class="in" id="cNew2" type="password"></div>
  <button class="btn btn-acc btn-block" id="cGo">Modifier</button>`);
- $('#cGo').onclick=async()=>{const u=getUsers();if(u[curEmail].hash!==await sha($('#cOld').value))return toast('Mot de passe actuel incorrect.','err');
+ $('#cGo').onclick=async()=>{
   if($('#cNew').value.length<8)return toast('Nouveau mot de passe trop court.','err');
   if($('#cNew').value!==$('#cNew2').value)return toast('Confirmation différente.','err');
-  u[curEmail].hash=await sha($('#cNew').value);saveUsers(u);seclog('Mot de passe modifié');
-  notify('security','Mot de passe modifié','Si ce n\u2019est pas vous, contactez l\u2019assistance immédiatement.');
-  closeModal();toast('Mot de passe modifié 🔒','ok');};});
+  try{const r=await api('/api/auth/change-password',{method:'POST',body:JSON.stringify({oldHash:await sha($('#cOld').value),newHash:await sha($('#cNew').value)})});applyState(r.state);closeModal();toast('Mot de passe modifié 🔒','ok');}
+  catch(err){toast(err.message,'err');}};});
 $('#pLogout').addEventListener('click',async()=>{
- if(await confirmModal({title:'Déconnexion ?',body:'Votre session locale sera fermée.',ok:'Déconnexion',danger:true})){
-  seclog('Déconnexion');clearSession();S=null;curEmail=null;
+ if(await confirmModal({title:'Déconnexion ?',body:'Votre session sera fermée.',ok:'Déconnexion',danger:true})){
+  try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(_){}
+  clearSession();S=null;
   $('#app').classList.remove('on');$('#auth').classList.remove('hidden');showAuth('aLogin');toast('À bientôt 👋','info');}});
 
 /* ================= PARAMÈTRES ================= */
@@ -1873,8 +2148,8 @@ function renderSettings(){
  $('#npPay').checked=S.settings.nprefs.pay;$('#npSec').checked=S.settings.nprefs.sec;$('#npInfo').checked=S.settings.nprefs.info;
  applyTheme();
  $('#nPushBtn').textContent=('Notification' in window)&&Notification.permission==='granted'?'Activé ✓':'Activer';}
-$('#sTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.settings.theme=b.dataset.th;save();applyTheme()});
-[['#npPay','pay'],['#npSec','sec'],['#npInfo','info']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S.settings.nprefs[k]=e.target.checked;save()}));
+$('#sTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.settings.theme=b.dataset.th;save();applyTheme();api('/api/profile',{method:'POST',body:JSON.stringify({settings:S.settings})}).catch(()=>{});});
+[['#npPay','pay'],['#npSec','sec'],['#npInfo','info']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S.settings.nprefs[k]=e.target.checked;save();api('/api/profile',{method:'POST',body:JSON.stringify({settings:S.settings})}).catch(()=>{});}));
 $('#sHelp').addEventListener('click',()=>openModal(`<h3 class="h2" style="margin-bottom:10px">Assistance</h3>
  <p class="sub" style="line-height:1.7">Écrivez-nous à <b>support@flux.app</b> ou consultez la FAQ.</p>
  <button class="btn btn-ghost btn-block" style="margin-top:16px" onclick="closeModal()">Fermer</button>`));
@@ -1885,7 +2160,7 @@ $('#mmBtn').addEventListener('click',()=>{if(!S.mining.running)startMining();if(
 $('#mPause').addEventListener('click',pauseToggle);
 $('#mStop').addEventListener('click',stopMining);
 $('#mDurSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(S.mining.running)return toast('Arrêtez la session pour changer la durée.','err');
- $$('#mDurSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mining.duration=+b.dataset.dur;save()});
+ $$('#mDurSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mining.duration=+b.dataset.dur;save();api('/api/mining/sync',{method:'POST',body:JSON.stringify({mining:S.mining})}).catch(()=>{});});
 
 /* ================= PWA ================= */
 let deferredPrompt=null;
@@ -1908,17 +2183,22 @@ if('serviceWorker' in navigator)addEventListener('load',async()=>{try{
 }catch(e){}});
 
 /* ================= INIT ================= */
-(function init(){
+(async function init(){
  netState();reveal();syncInstallUI();
- const ses=getSession();
  const rp=new URLSearchParams(location.search).get('ref');if(rp){$('#rRef').value=rp.toUpperCase().slice(0,12);checkRefOwner();showAuth('aReg')}
  addEventListener('appinstalled',()=>{try{localStorage.setItem('flux.installed','1')}catch(_){}deferredPrompt=null;syncInstallUI()});
  addEventListener('resize',()=>{if(S&&curView==='mining')drawSpark($('#mSpark'),S.mining.samples)});
+ const tok=getToken();
+ let booted=false;
+ if(tok){
+  try{const r=await api('/api/me');applyState(r.state);booted=true;}
+  catch(_){clearSession();}
+ }
  setTimeout(()=>{
   $('#splash').classList.add('off');
-  if(ses&&getUsers()[ses.email]){curEmail=ses.email;S=loadData(ses.email)||newState(getUsers()[ses.email]);enterApp(false)}
-  else{$('#auth').classList.remove('hidden')}
- },1200);
+  if(booted&&S)enterApp(false);
+  else $('#auth').classList.remove('hidden');
+ },900);
 })();
 </script>
 </body>
